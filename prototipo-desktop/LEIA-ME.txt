@@ -1,0 +1,28 @@
+PROTÓTIPO DE DESKTOP, PDF PC (Íris, designer, 11/12/2026)
+
+O que é: uma maquete estática (HTML, CSS e JS) das telas do PDF PC no Windows.
+Só visual. Nenhum arquivo é lido, nada é salvo, nada sai do PC.
+
+Como abrir
+- Pelo Vite do coordenador, servindo esta pasta como raiz (porta nova).
+- Ou dando duplo clique em index.html (funciona, mas não foi testado nesta sessão).
+
+Telas (navegação pelo trilho à esquerda ou por atalhos Alt+1 a Alt+4):
+- #/inicio, #/documentos, #/favoritos, #/ver, #/ferramentas, #/ferramenta/<id>, #/config
+
+Fontes: FALTA COPIAR (pendente de autorização do Alex)
+- A pasta fonts\ ainda não existe aqui. Sem ela, o texto usa a fonte do sistema.
+- Copiar de base-android\public\fonts\ para fonts\ (os dois arquivos OFL também):
+  AtkinsonHyperlegibleNext-VF.ttf (112 KB), ChakraPetch-SemiBold.ttf (80 KB),
+  ChakraPetch-Bold.ttf (80 KB), OFL-AtkinsonHyperlegibleNext.txt, OFL-ChakraPetch.txt.
+- Os nomes e caminhos já estão no css\app.css.
+
+Regras do protótipo
+- Sem rede: nenhuma URL externa, nenhum CDN, nenhuma fonte de fora. A CSP do index.html bloqueia conexões.
+- Tokens copiados de base-android\src\styles\tokens.css (ver o cabeçalho de css\tokens.css).
+- Título da janela: a barra padrão do Windows. Nada de barra de título desenhada.
+- Dados fictícios (contrato-exemplo.pdf etc.). Nenhum nome real.
+
+Limites
+- Não foi visto renderizado: o Browser/preview não foi usado nesta sessão.
+- Sem o recurso de arquivos reais, sem busca de verdade e sem leitura em voz alta.

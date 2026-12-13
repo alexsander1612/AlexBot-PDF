@@ -1,0 +1,14 @@
+<!-- EXEMPLO: troque C:\CAMINHO\DO\PROJETO\PDF PC pelo caminho real e salve como funcoes-sem-rede.wsb (sem .exemplo). -->
+<Configuration>
+  <!-- Teste de funções do PDF PC, SEM REDE (Networking Disable). Novo arquivo: o sem-rede.wsb do primeiro teste fica intacto. -->
+  <Networking>Disable</Networking>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>4096</MemoryInMB>
+  <MappedFolders>
+    <!-- entrada: só leitura (instalador, amostras e robô). -->
+    <MappedFolder><HostFolder>C:\CAMINHO\DO\PROJETO\PDF PC\ferramentas-de-teste\sandbox-sem-rede\entrada</HostFolder><SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\entrada</SandboxFolder><ReadOnly>true</ReadOnly></MappedFolder>
+    <!-- saidas: a única pasta gravável (log, PDFs convertidos e fotos). -->
+    <MappedFolder><HostFolder>C:\CAMINHO\DO\PROJETO\PDF PC\ferramentas-de-teste\sandbox-sem-rede\saidas</HostFolder><SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\saidas</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder>
+  </MappedFolders>
+  <LogonCommand><Command>powershell.exe -ExecutionPolicy Bypass -File C:\Users\WDAGUtilityAccount\Desktop\entrada\funcoes.ps1</Command></LogonCommand>
+</Configuration>

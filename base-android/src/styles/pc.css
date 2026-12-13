@@ -1,0 +1,213 @@
+/* Modo PC (janela do Electron): barra lateral à esquerda, área de conteúdo larga, AlexBot no canto e animações
+   ligadas por padrão. Desenho da Íris (protótipo aprovado pelo Ale em 11/12/2026, prototipo-desktop\css\app.css).
+
+   Tudo aqui começa em html[data-plataforma="pc"] (posto por src/ui/plataforma.ts). E, para o layout, só vale com
+   janela de 768 px ou mais: abaixo disso o app segue com cara de celular, mesmo no PC.
+   Sem rede, sem CDN: só tokens de tokens.css e as fontes locais de index.css.
+
+   Limites de largura: 768 px (layout de PC) e 999 px (barra lateral estreita). O CSS não aceita variável dentro de
+   @media, então esses dois números ficam escritos nas regras, marcados com "limite de layout". */
+
+/* Medidas do modo PC, nomeadas num lugar só. Mudar aqui muda o PC inteiro. */
+:root {
+  --pc-trilho: 208px;          /* largura da barra lateral (fora dela, em janela estreita, vale 72 px) */
+  --pc-alvo-toque: 48px;       /* alvo mínimo de toque do X do AlexBot (o app usa 48 px de alvo, como no Android) */
+  --pc-tempo-giro: 9s;         /* uma volta do anel da marca; o orbe do instalador também leva 9 s */
+  --pc-satelite-raio: 2px;     /* raio do pontinho turquesa que gira no anel da marca */
+  /* AlexBot no PC: medidas do personagem. Origem em src/ui/apresentador (LARGURA_PERSONAGEM e PONTOS). Ver o bloco do balão. */
+  --alexbot-altura: 145px;     /* altura do canvas do personagem = arredondado de 92 x 1012 / 640 (tamanhoDoCanvas) */
+  --alexbot-boca: calc(264 / 1012); /* posição vertical da boca na imagem: PONTOS.boca.y / PONTOS.altura */
+  --alexbot-ponta: 18px;       /* centro da ponta do balão, medido da base: bottom-3 (12 px) + metade de h-3 (6 px) */
+  --pc-medalha-tamanho: 34px;  /* lado do quadro do orbe da marca (antes 28 px): ele ocupa mais o espaço e fica legível */
+  --pc-medalha-folga: 3px;     /* folga da esfera dentro do quadro (antes 5 px): esfera ~82% do quadro (antes 64%) */
+}
+@media (max-width: 999px) { html[data-plataforma="pc"] { --pc-trilho: 72px; } }
+
+@media (min-width: 768px) {
+  /* Layout de PC (limite de layout: 768 px). A moldura reserva o lugar da barra lateral (a barra é fixa, fora das rotas). */
+  html[data-plataforma="pc"] #root { padding-left: var(--pc-trilho); }
+  /* A barra de baixo (celular) não aparece no PC. */
+  html[data-plataforma="pc"] .barra-inferior { display: none; }
+  /* O conteúdo ganha a largura da janela (até 1040 px, o teto do protótipo) em vez da coluna de celular. */
+  html[data-plataforma="pc"] .moldura-shell { padding-left: 0; }
+  html[data-plataforma="pc"] .moldura-conteudo { max-width: 1040px; padding-inline: 16px; }
+}
+
+/* ---------- Barra lateral ----------
+   O QUE FAZ: a coluna fixa à esquerda com a marca, as abas e o AlexBot. COMO FAZ: fixa com position: fixed e largura
+   --pc-trilho; só aparece no PC e em janela de 768 px ou mais (limite de layout). */
+.pc-barra { display: none; }
+@media (min-width: 768px) {
+  html[data-plataforma="pc"] .pc-barra { position: fixed; left: 0; top: 0; bottom: 0; z-index: 20; width: var(--pc-trilho);
+    display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; box-sizing: border-box; min-height: 0;
+    background: rgb(var(--c-barra)); border-right: 1px solid rgb(var(--c-border)); }
+}
+.pc-marca { display: flex; align-items: center; gap: 8px; padding: 4px 6px 14px; min-width: 0; }
+
+/* Medalha: o orbe pequeno da marca. O QUE FAZ: esfera dourada com anel tracejado girando e um satélite turquesa.
+   COMO FAZ: só CSS, sem canvas. ::after é a esfera (inset de 5 px); ::before é o anel, que gira em --pc-tempo-giro. */
+.pc-medalha { position: relative; width: var(--pc-medalha-tamanho); height: var(--pc-medalha-tamanho); flex: none; }
+.pc-medalha::after { content: ''; position: absolute; inset: var(--pc-medalha-folga); border-radius: 50%; background: var(--g-medalha); box-shadow: var(--sh-luz); }
+.pc-medalha::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgb(var(--c-ouro-claro) / .55);
+  background: radial-gradient(circle at 50% 1px, rgb(var(--c-fita)) 0 var(--pc-satelite-raio), transparent calc(var(--pc-satelite-raio) + .6px));
+  animation: pc-gira var(--pc-tempo-giro) linear infinite; }
+@keyframes pc-gira { to { transform: rotate(360deg); } }
+/* Interruptor "Reduzir animações" do app para o orbe da marca também (o do Windows não conta no PC). */
+html[data-reduzir-animacoes="1"] .pc-medalha::before { animation: none; }
+.pc-marca-texto { font-size: 16px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+
+/* Itens da barra (Início, Arquivos, ..., AlexBot, Configurações). O QUE FAZ: uma aba clicável com ícone e rótulo.
+   COMO FAZ: flex com a aba ativa marcada por aria-current (faixa à esquerda) e o AlexBot ligado por aria-pressed. */
+.pc-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 10px; box-sizing: border-box;
+  border: 0; border-radius: var(--r-md); background: none; color: rgb(var(--c-text-muted)); font: inherit; font-weight: 600;
+  text-align: left; text-decoration: none; position: relative; cursor: pointer; transition: background-color var(--t-rapido) ease; }
+.pc-item:hover { background: rgb(var(--c-surface-2)); color: rgb(var(--c-text)); }
+.pc-item[aria-current="page"] { background: rgb(var(--c-accent-soft)); color: rgb(var(--c-text)); }
+.pc-item[aria-current="page"]::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
+  border-radius: 0 3px 3px 0; background: rgb(var(--c-fita)); }
+.pc-item[aria-pressed="true"] { color: rgb(var(--c-ouro-claro)); }
+.pc-ic { width: 18px; height: 18px; flex: none; }
+/* Espaço flexível que empurra o AlexBot e a engrenagem para o pé da barra. */
+.pc-espaco { flex: 1; min-height: 8px; }
+/* Barra estreita (até 999 px, limite de layout): só o ícone de cada aba, centralizado. O texto some com display: none,
+   mas continua no DOM para o leitor de tela. */
+@media (max-width: 999px) {
+  .pc-marca { justify-content: center; padding-left: 0; padding-right: 0; }
+  .pc-marca-texto, .pc-rotulo { display: none; }
+  .pc-item { justify-content: center; padding: 0; }
+}
+
+/* ---------- AlexBot no PC: o X fica acima da cabeça (não dentro do balão) ----------
+   O QUE FAZ: a coluna do personagem com o botão Fechar (X) em cima. COMO FAZ: flex em coluna, alinhada à direita;
+   o X tem o alvo de toque de --pc-alvo-toque (48 px). */
+.pc-apres { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.pc-apres-x { display: flex; align-items: center; justify-content: center; width: var(--pc-alvo-toque); height: var(--pc-alvo-toque); border-radius: 50%;
+  background: rgb(var(--c-surface-2)); border: 1px solid rgb(var(--c-border-input)); color: rgb(var(--c-text)); cursor: pointer;
+  box-shadow: var(--sh-card); pointer-events: auto; }
+.pc-apres-x:hover { background: rgb(var(--c-surface-3)); }
+.pc-apres-x:focus-visible { outline: 3px solid rgb(var(--c-foco)); outline-offset: 3px; }
+
+/* ---------- Boas-vindas no PC: duas colunas (à esquerda, o cuidado e a segurança; à direita, o resto e o botão) ----------
+   O QUE FAZ: no PC, espalha os blocos em duas colunas. COMO FAZ: grade de 2 colunas com cada bloco em linha e coluna
+   próprias. No celular o bloco é uma coluna comum, e a ordem do texto (para leitor de tela) é a mesma nos dois. */
+@media (min-width: 768px) {
+  html[data-plataforma="pc"] .bv-principal { max-width: 1040px; }
+  html[data-plataforma="pc"] .bv-colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  html[data-plataforma="pc"] .bv-fala { grid-column: 1; grid-row: 1; }
+  html[data-plataforma="pc"] .bv-garantias { grid-column: 1; grid-row: 2; }
+  html[data-plataforma="pc"] .bv-cuidados { grid-column: 2; grid-row: 1; }
+  html[data-plataforma="pc"] .bv-seus { grid-column: 2; grid-row: 2; }
+  html[data-plataforma="pc"] .bv-acoes { grid-column: 2; grid-row: 3; }
+}
+
+/* ---------- AlexBot no PC: a ponta do balão aponta para a BOCA ----------
+   O QUE FAZ: põe a ponta do balão (o losango da borda direita) na altura da boca do personagem, na Boas-vindas e no canto.
+   COMO FAZ: a base do balão recua (margin-bottom) até que a ponta caia na boca. Conta:
+     recuo = altura do personagem x (1 - fração da boca) - metade da ponta
+           = 145 x (1 - 264/1012) - 18  =  89 px (com a base do balão alinhada à base do personagem, as pernas).
+   De onde vêm os números (ver src/ui/apresentador/regras.ts e motor.ts): o canvas tem 92 px de largura e a imagem
+   640 x 1012 (altura do canvas = 145 px); a boca fica em y = 264 (PONTOS.boca). A ponta tem bottom-3 (12 px) e h-3
+   (12 px), então o centro fica 18 px acima da base do balão. Um teste (tests/pc-visual.test.ts) confere se estas
+   variáveis batem com o TypeScript; se o personagem mudar de tamanho, mude o TypeScript e este bloco junto. */
+html[data-plataforma="pc"] .bv-fala > div:first-child,
+html[data-plataforma="pc"] .pc-apres-canto > div:first-child {
+  /* "primeiro filho" = o balão: a ordem do JSX é fixa (BoasVindasPagina.tsx e ApresentadorGlobal.tsx). */
+  margin-bottom: calc(var(--alexbot-altura) * (1 - var(--alexbot-boca)) - var(--alexbot-ponta));
+}
+/* Canto: o balão fica ao lado do personagem (à esquerda), e não acima da cabeça, para a ponta alcançar a boca. */
+html[data-plataforma="pc"] .pc-apres-canto { flex-direction: row; align-items: flex-end; gap: 0; }
+/* A ponta sai 7 px para fora do balão e isso criava uma barra de rolagem horizontal falsa (15 px), que empurrava a ponta
+   para cima da boca. No PC, o balão do canto esconde essa barra (o texto é curto e continua rolável por teclado e roda). */
+html[data-plataforma="pc"] .pc-apres-canto > div:first-child { scrollbar-width: none; }
+
+/* ---------- Início no PC: o orbe fica centrado, com largura de tela de PC ----------
+   O QUE FAZ: limita a largura do orbe da tela inicial a 560 px e centraliza. COMO FAZ: max-width e margens automáticas. */
+@media (min-width: 768px) {
+  html[data-plataforma="pc"] .inicio-orbe { max-width: 560px; margin-inline: auto; }
+}
+
+/* ---------- AlexBot GRANDE na Início (PC, janela de 768 px ou mais) ----------
+   O QUE FAZ: na tela Início, o MESMO AlexBot (um só: o mesmo balão, a mesma voz e o mesmo X) fica maior, numa coluna à
+   direita, ao lado do conteúdo. COMO FAZ: HomePage (no PC) põe uma grade de duas colunas (.pc-inicio-grade); a coluna da
+   direita (.pc-inicio-alexbot) recebe o personagem por portal (ApresentadorGlobal, com a classe .pc-apres-grande). Como
+   ele fica no fluxo da página, não cobre os botões. A coluna é "sticky" (continua visível ao rolar). Sem AlexBot (Fechar
+   ou "Mostrar o AlexBot" desligado), a coluna fica vazia e some (:empty).
+   Tamanho: clamp(160 px, 18vw, 240 px): 173 px a 960 px de janela, 196 px a 1090 e 240 px a 1920 (teto).
+   A altura sai da proporção da imagem (640 x 1012). A ponta do balão continua na boca pela regra do bloco acima, que lê
+   --alexbot-altura, definido aqui para o tamanho grande. Abaixo de 768 px o PC segue como antes (canto fixo).
+   Limite 768 px: o mesmo número de LARGURA_LAYOUT_PC (regras.ts); tests/pc-inicio-alexbot.test.ts confere. */
+html[data-plataforma="pc"] { --alexbot-largura-inicio: clamp(160px, 18vw, 240px); }
+@media (min-width: 768px) {
+  html[data-plataforma="pc"] .pc-inicio-grade { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: start; }
+  html[data-plataforma="pc"] .pc-inicio-alexbot { position: sticky; top: 16px; }
+}
+html[data-plataforma="pc"] .pc-inicio-alexbot:empty { display: none; }
+html[data-plataforma="pc"] .pc-apres-grande {
+  --alexbot-largura: var(--alexbot-largura-inicio);
+  --alexbot-altura: calc(var(--alexbot-largura) * 1012 / 640);
+}
+
+/* ---------- Movimento no PC: animações ligadas por padrão (a preferência do Windows não para nada) ----------
+   O QUE FAZ: liga de volta, no PC, as animações que o Tailwind (classes motion-safe:) só deixa rodar sem "reduzir
+   movimento" do Windows. COMO FAZ: repete a animação com o mesmo nome e o mesmo tempo; o interruptor do app continua
+   parando tudo (regra de index.css). Seletores com barra invertida porque são nomes de classe do Tailwind com ":" e "[". */
+html[data-plataforma="pc"] .motion-safe\:animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+html[data-plataforma="pc"] .motion-safe\:animate-\[indet_1\.2s_ease-in-out_infinite\] { animation: indet 1.2s ease-in-out infinite; }
+
+/* ---------- Procurar PDFs (só PC) ----------
+   O QUE FAZ: estilo da tela de busca de PDFs no computador: cabeçalho com o balão do AlexBot, botão, filtros e a lista.
+   COMO FAZ: as cores vêm dos tokens do tema (tokens.css), com html[data-plataforma="pc"] para não valer no celular.
+   A lista rola dentro de .pc-procura-rolagem; as linhas são posicionadas com top/height pelo JavaScript (lista virtual). */
+html[data-plataforma="pc"] .pc-procura { display: flex; flex-direction: column; gap: 16px; height: 100vh; box-sizing: border-box; padding: 24px; min-height: 0; color: rgb(var(--c-text)); }
+html[data-plataforma="pc"] .pc-procura-titulo { font-size: 22px; font-weight: 700; margin: 0; }
+html[data-plataforma="pc"] .pc-procura-topo { display: flex; flex-direction: column; gap: 12px; }
+
+/* Balão do AlexBot: cartão de texto curto com o ícone do bot ao lado. */
+
+/* Botões: alvo de toque de 48 px (regra da equipe) e foco visível. */
+html[data-plataforma="pc"] .pc-procura-acoes { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+html[data-plataforma="pc"] .pc-procura-botao { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid rgb(var(--c-border-input)); background: rgb(var(--c-surface)); color: rgb(var(--c-text)); font: inherit; font-weight: 600; cursor: pointer; }
+html[data-plataforma="pc"] .pc-procura-botao-primario { background: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); border-color: transparent; }
+html[data-plataforma="pc"] .pc-procura-botao:disabled { opacity: .6; cursor: default; }
+html[data-plataforma="pc"] .pc-procura-botao:focus-visible, html[data-plataforma="pc"] .pc-procura button:focus-visible, html[data-plataforma="pc"] .pc-procura input:focus-visible, html[data-plataforma="pc"] .pc-procura select:focus-visible { outline: 2px solid rgb(var(--c-foco)); outline-offset: 2px; }
+html[data-plataforma="pc"] .pc-procura-estado { margin: 0; font-size: 15px; color: rgb(var(--c-text-muted)); }
+html[data-plataforma="pc"] .pc-procura-aviso { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-warning)); color: rgb(var(--c-text)); }
+html[data-plataforma="pc"] .pc-procura-link { background: none; border: 0; color: rgb(var(--c-accent)); font: inherit; font-weight: 600; cursor: pointer; min-height: 48px; padding: 0 8px; }
+html[data-plataforma="pc"] .pc-procura-ic { width: 20px; height: 20px; }
+html[data-plataforma="pc"] .pc-procura-ic-pequeno { width: 18px; height: 18px; flex: none; }
+
+/* Filtros: busca, ordenação e o agrupamento, numa linha que quebra quando falta espaço. */
+html[data-plataforma="pc"] .pc-procura-filtros { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+html[data-plataforma="pc"] .pc-procura-campo { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid rgb(var(--c-border-input)); background: rgb(var(--c-surface)); }
+html[data-plataforma="pc"] .pc-procura-campo-curto { flex: 0 1 220px; }
+html[data-plataforma="pc"] .pc-procura-campo input, html[data-plataforma="pc"] .pc-procura-campo select { flex: 1; min-width: 0; background: transparent; border: 0; color: rgb(var(--c-text)); font: inherit; min-height: 46px; }
+html[data-plataforma="pc"] .pc-procura-campo select option { background: rgb(var(--c-surface)); }
+html[data-plataforma="pc"] .pc-procura-marcar { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; }
+html[data-plataforma="pc"] .pc-procura-marcar input { width: 18px; height: 18px; accent-color: rgb(var(--c-accent)); }
+html[data-plataforma="pc"] .pc-procura-contagem { margin: 0; font-size: 14px; color: rgb(var(--c-text-muted)); }
+
+/* Lista: a área rola; a altura total é definida pelo JavaScript (soma das linhas). Sem barra de rolagem fina escondida. */
+html[data-plataforma="pc"] .pc-procura-resultado { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+html[data-plataforma="pc"] .pc-procura-rolagem { flex: 1; min-height: 240px; overflow-y: auto; border: 1px solid rgb(var(--c-border)); border-radius: 12px; background: rgb(var(--c-surface)); }
+html[data-plataforma="pc"] .pc-procura-lista { position: relative; list-style: none; margin: 0; padding: 0; width: 100%; }
+html[data-plataforma="pc"] .pc-procura-cab, html[data-plataforma="pc"] .pc-procura-item { position: absolute; left: 0; right: 0; box-sizing: border-box; display: flex; align-items: center; }
+html[data-plataforma="pc"] .pc-procura-cab { justify-content: space-between; padding: 0 14px; background: rgb(var(--c-bg)); border-bottom: 1px solid rgb(var(--c-border)); font-size: 13px; font-weight: 700; color: rgb(var(--c-accent)); }
+html[data-plataforma="pc"] .pc-procura-cab-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-plataforma="pc"] .pc-procura-cab-qtd { flex: none; margin-left: 12px; color: rgb(var(--c-text-muted)); font-weight: 400; }
+html[data-plataforma="pc"] .pc-procura-item { border-bottom: 1px solid rgb(var(--c-border)); }
+
+/* Cada arquivo: um botão largo que abre, e o botão de três pontos (48 px) ao lado. */
+html[data-plataforma="pc"] .pc-procura-abrir { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 12px; background: none; border: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+html[data-plataforma="pc"] .pc-procura-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+html[data-plataforma="pc"] .pc-procura-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: rgb(var(--c-text-muted)); }
+html[data-plataforma="pc"] .pc-procura-fav { display: inline-flex; align-items: center; gap: 4px; color: rgb(var(--c-accent)); }
+html[data-plataforma="pc"] .pc-procura-mais { width: 48px; height: 48px; flex: none; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 10px; color: rgb(var(--c-text)); cursor: pointer; }
+html[data-plataforma="pc"] .pc-procura-menu-wrap { position: relative; flex: none; margin-right: 8px; }
+html[data-plataforma="pc"] .pc-procura-menu { position: absolute; right: 0; top: 100%; z-index: 20; display: flex; flex-direction: column; min-width: 200px; padding: 6px; border-radius: 10px; background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-border-input)); box-shadow: 0 10px 30px rgb(0 0 0 / .5); }
+/* Menu que sobe: nas últimas linhas da área visível, abre para cima, para a rolagem não cortar o último item. */
+html[data-plataforma="pc"] .pc-procura-menu-cima { top: auto; bottom: 100%; }
+html[data-plataforma="pc"] .pc-procura-menu button { min-height: 48px; padding: 0 12px; text-align: left; background: none; border: 0; border-radius: 8px; color: rgb(var(--c-text)); font: inherit; cursor: pointer; }
+html[data-plataforma="pc"] .pc-procura-menu button:hover, html[data-plataforma="pc"] .pc-procura-menu button:focus-visible { background: rgb(var(--c-accent-soft)); }
+
+/* Movimento reduzido: sem giro nenhum quando o Windows ou o app pedem menos movimento. */
+html[data-reduzir-animacoes="1"] .pc-procura * { animation: none; transition: none; }

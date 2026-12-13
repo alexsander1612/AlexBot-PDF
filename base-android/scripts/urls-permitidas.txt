@@ -1,0 +1,215 @@
+# URLs permitidas nos arquivos de texto do app (dist/ e android/app/src/main/assets/). G59, spec do Elo
+# (replica/revisao/elo-fase-b.md §3). O build.sh falha se aparecer URL fora desta lista; URL que some é só aviso.
+# Atualizar só com o aval do coordenador e uma linha no canal (de onde veio: pacote, arquivo; se é chamada ou só texto).
+# Nenhuma destas é chamada pelo app (ele não tem permissão de internet): são namespaces, textos de licença,
+# mensagens de erro de bibliotecas e prefixos montados pelo nosso código.
+# Regerada em 26/11/2026 a partir do build 0.3.0 (pós-D55): 56 URLs, iguais à base do Elo (nenhuma nova, nenhuma sumiu).
+# D71 (O-8/S-B15): extração mais larga (maiúsculas, \/\/, //host, .cjs/.map/sem extensão) no mesmo dist: só mudaram
+# os 2 templates abaixo; nenhuma URL nova.
+# Namespaces XML/SVG/XFA/XMP (identificadores, nunca chamados) — pdf.js, React
+http://www.w3.org/2000/svg
+http://www.w3.org/1999/xhtml
+http://www.w3.org/1999/xlink
+http://www.w3.org/1998/Math/MathML
+http://www.w3.org/1999/XSL/Transform
+http://www.w3.org/2000/09/xmldsig#
+http://www.w3.org/XML/1998/namespace
+http://ns.adobe.com/xdp/
+http://ns.adobe.com/xdp/pdf/
+http://ns.adobe.com/xfdf/
+http://ns.adobe.com/xmpmeta/
+http://www.xfa.org/schema/xci/
+http://www.xfa.org/schema/xdc/
+http://www.xfa.org/schema/xfa-connection-set/
+http://www.xfa.org/schema/xfa-data/
+http://www.xfa.org/schema/xfa-data/1.0/
+http://www.xfa.org/schema/xfa-form/
+http://www.xfa.org/schema/xfa-locale-set/
+http://www.xfa.org/schema/xfa-source-set/
+http://www.xfa.org/schema/xfa-template/
+# Textos e páginas de licença / homepage (tela Licenças, licenses-*.js)
+http://www.apache.org/licenses/
+http://www.apache.org/licenses/LICENSE-2.0
+http://opensource.org/licenses/MIT
+http://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
+https://openfontlicense.org
+http://github.com/brix/crypto-js
+https://capacitorjs.com
+https://dexie.org
+https://github.com/Hopding/fontkit
+https://github.com/Hopding/standard-fonts
+https://github.com/Sharcoux/node-html-parser
+https://github.com/colorjs/color-name
+https://github.com/googlefonts/atkinson-hyperlegible-next
+https://github.com/googlefonts/literata
+https://github.com/nodeca/pako
+https://github.com/notofonts/latin-greek-cyrillic
+https://github.com/pmndrs/zustand
+https://github.com/zertosh/loose-envify
+https://ionic.io
+https://lucide.dev
+https://mozilla.github.io/pdf.js/
+https://pdf-lib.js.org
+https://reactjs.org/
+https://www.typescriptlang.org/
+# Mensagens de erro/aviso de bibliotecas (texto, nunca abertas pelo app)
+https://reactjs.org/docs/error-decoder.html?invariant=
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath
+https://reactrouter.com/v6/upgrading/future#v7_starttransition
+https://tinyurl.com/y2uuvskb
+http://bit.ly/2kdckMn
+https://github.com/ashtuchkin/iconv-lite/wiki/Node-v4-compatibility
+https://github.com/ashtuchkin/iconv-lite/wiki/Use-Buffers-when-decoding
+# Comentários / Producer
+https://capacitorjs.com/
+https://github.com/Hopding/pdf-lib
+# Templates com UMA variável no lugar do endereço inteiro (O-8/S-B15: substituem o curinga antigo "https://$",
+# que deixava passar qualquer `https://${host}/...`). Só casam com "esquema + variável" e nada depois:
+#  - https://${*}: src/core/pdf/links.ts:41 completa "www.exemplo.com" digitado/no PDF com https:// antes de validar.
+#  - http://${*}:  pdf.js (createValidAbsoluteUrl, opção addDefaultProtocol) faz o mesmo com links "www." do PDF.
+# Nenhum dos dois abre conexão: o link vai para a confirmação do usuário e para o navegador do sistema.
+http://${*}
+https://${*}
+
+# Fase C (0.9.0, Sentinela 2026-12-09): namespaces OOXML/ODF/MS, textos de licença e os 3 prefixos de CDN que o tesseract.js embute como PADRÃO
+# e o app SOBRESCREVE (src/core/convert/ocr/opcoes.ts); nunca chamados (sem INTERNET). Aval do coordenador.
+http://docs.oasis-open.org/ns/office/1.2/meta/pkg#
+http://openoffice.org/2004/calc
+http://openoffice.org/2004/office
+http://openoffice.org/2004/writer
+http://openoffice.org/2005/report
+http://openoffice.org/2009/table
+http://openoffice.org/2010/draw
+http://purl.oclc.org/ooxml/officeDocument/relationships/worksheet
+http://purl.oclc.org/ooxml/spreadsheetml/main
+http://purl.org/dc/dcmitype/
+http://purl.org/dc/elements/1.1/
+http://purl.org/dc/terms/
+http://schemas.microsoft.com/office/2006/relationships/vbaProject
+http://schemas.microsoft.com/office/2006/relationships/wordVbaData
+http://schemas.microsoft.com/office/2006/relationships/xlExternalLinkPath/xlPathMissing
+http://schemas.microsoft.com/office/2006/relationships/xlMacrosheet
+http://schemas.microsoft.com/office/2011/relationships/commentsExtended
+http://schemas.microsoft.com/office/2014/relationships/chartEx
+http://schemas.microsoft.com/office/2016/09/relationships/commentsIds
+http://schemas.microsoft.com/office/2017/10/relationships/person
+http://schemas.microsoft.com/office/2017/10/relationships/threadedComment
+http://schemas.microsoft.com/office/drawing/2014/chartex
+http://schemas.microsoft.com/office/drawing/2015/10/21/chartex
+http://schemas.microsoft.com/office/drawing/2015/9/8/chartex
+http://schemas.microsoft.com/office/drawing/2016/5/10/chartex
+http://schemas.microsoft.com/office/drawing/2016/5/11/chartex
+http://schemas.microsoft.com/office/drawing/2016/5/12/chartex
+http://schemas.microsoft.com/office/drawing/2016/5/13/chartex
+http://schemas.microsoft.com/office/drawing/2016/5/14/chartex
+http://schemas.microsoft.com/office/drawing/2016/5/9/chartex
+http://schemas.microsoft.com/office/drawing/2016/SVG/main
+http://schemas.microsoft.com/office/drawing/2016/ink
+http://schemas.microsoft.com/office/drawing/2017/decorative
+http://schemas.microsoft.com/office/drawing/2017/model3d
+http://schemas.microsoft.com/office/excel/2006/2
+http://schemas.microsoft.com/office/excel/2006/main
+http://schemas.microsoft.com/office/mac/excel/2008/main
+http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray
+http://schemas.microsoft.com/office/spreadsheetml/2017/richdata
+http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments
+http://schemas.microsoft.com/office/word
+http://schemas.microsoft.com/office/word/2006/wordml
+http://schemas.microsoft.com/office/word/2010/wordml
+http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas
+http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing
+http://schemas.microsoft.com/office/word/2010/wordprocessingGroup
+http://schemas.microsoft.com/office/word/2010/wordprocessingInk
+http://schemas.microsoft.com/office/word/2010/wordprocessingShape
+http://schemas.microsoft.com/office/word/2012/wordml
+http://schemas.microsoft.com/office/word/2015/wordml/symex
+http://schemas.microsoft.com/office/word/2016/wordml/cid
+http://schemas.microsoft.com/office/word/2018/wordml
+http://schemas.microsoft.com/office/word/2018/wordml/cex
+http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash
+http://schemas.openxmlformats.org/drawingml/2006/main
+http://schemas.openxmlformats.org/drawingml/2006/picture
+http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing
+http://schemas.openxmlformats.org/markup-compatibility/2006
+http://schemas.openxmlformats.org/officeDocument/2006/bibliography
+http://schemas.openxmlformats.org/officeDocument/2006/custom-properties
+http://schemas.openxmlformats.org/officeDocument/2006/customXml
+http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+http://schemas.openxmlformats.org/officeDocument/2006/extended-properties
+http://schemas.openxmlformats.org/officeDocument/2006/math
+http://schemas.openxmlformats.org/officeDocument/2006/relationships
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartsheet
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/connections
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/dialogsheet
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/externalLink
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/externalLinkPath
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/font
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/header
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/image
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/vmlDrawing
+http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet
+http://schemas.openxmlformats.org/package/2006/content-types
+http://schemas.openxmlformats.org/package/2006/metadata/core-properties
+http://schemas.openxmlformats.org/package/2006/relationships
+http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties
+http://schemas.openxmlformats.org/package/2006/sheetjs/core-properties
+http://schemas.openxmlformats.org/presentationml/2006/main
+http://schemas.openxmlformats.org/spreadsheetml/2006/main
+http://schemas.openxmlformats.org/wordprocessingml/2006/main
+http://sheetjs.com
+http://sheetjs.openxmlformats.org/officeDocument/2006/relationships/officeDocument
+http://www.idpf.org/2007/opf
+http://www.idpf.org/2007/ops
+http://www.w3.org/1999/02/22-rdf-syntax-ns#
+http://www.w3.org/2001/XMLSchema
+http://www.w3.org/2001/XMLSchema-instance
+http://www.w3.org/2001/xml-events
+http://www.w3.org/2002/xforms
+http://www.w3.org/2003/g/data-view#
+http://www.w3.org/TR/REC-html40
+http://www.w3.org/TR/css3-text/
+https://101arrowz.github.io/fflate
+https://answers.microsoft.com/en-us/msoffice/forum/all/does-word-support-more-than-9-list-levels/d130fdcd-1781-446d-8c84-c6c79124e4d7
+https://cdn.jsdelivr.net/npm/@tesseract.js-data/
+https://cdn.jsdelivr.net/npm/tesseract.js-core@v
+https://cdn.jsdelivr.net/npm/tesseract.js@v
+https://docx.js.org
+https://feross.org
+https://feross.org/opensource
+https://github.com/facebook/regenerator/blob/main/LICENSE
+https://github.com/googlefonts/carlito
+https://github.com/imaya/zlib.js
+https://github.com/jakearchibald/idb-keyval#readme
+https://github.com/m4rc1e/Chakra-Petch.git
+https://github.com/naptha/tessdata
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+https://github.com/photopea/UTIF.js
+https://github.com/tesseract-ocr/tessdata_best
+https://sheetjs.com/
+# fragmentos de código minificado capturados pelo extrator (não são endereços)
+http://docs.oasis-open.org/ns/office/1.2/meta/'+(r
+http://docs.oasis-open.org/ns/office/1.2/meta/'+(t
+http://macVmlSchemaUri
+http://www.w3.org/2000/svg'%20width='42'%20height='72.75'%3e%3c!--%20Padr

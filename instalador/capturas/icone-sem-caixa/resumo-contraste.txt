@@ -1,0 +1,5 @@
+Dourado mais frequente do rótulo (depois): 248, 192, 144
+Contraste contra #FFFFFF: 1.62:1
+Contraste contra #202020: 10.03:1
+Contraste contra #2B2B2B (cabeçalho do instalador): 8.72:1
+Referência WCAG: 3:1 para elementos gráficos e texto grande; 4,5:1 para texto normal.

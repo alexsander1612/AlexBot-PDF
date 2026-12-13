@@ -1,0 +1,1 @@
+Gitleaks 8.30.1 (MIT), baixado em 12/12/2026 de https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1 . SHA-256 do zip conferido contra gitleaks_8.30.1_checksums.txt oficial: D29144DEFF3A68AA93CED33DDDF84B7FDC26070ADD4AA0F4513094C8332AFC4E. Uso offline: gitleaks.exe dir <pasta> --redact --no-banner (nao envia nada). Nao vai no instalador.

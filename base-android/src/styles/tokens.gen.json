@@ -1,0 +1,234 @@
+{
+  "type": {
+    "xs": {
+      "size": 12,
+      "line": 16,
+      "weight": 500
+    },
+    "sm": {
+      "size": 14,
+      "line": 20,
+      "weight": 400
+    },
+    "base": {
+      "size": 16,
+      "line": 24,
+      "weight": 400
+    },
+    "lg": {
+      "size": 18,
+      "line": 26,
+      "weight": 600
+    },
+    "xl": {
+      "size": 22,
+      "line": 28,
+      "weight": 700
+    },
+    "display": {
+      "size": 28,
+      "line": 34,
+      "weight": 700
+    },
+    "hud-xs": {
+      "size": 12,
+      "line": 16,
+      "weight": 600,
+      "tracking": "0.12em",
+      "caps": true
+    },
+    "hud-sm": {
+      "size": 13,
+      "line": 18,
+      "weight": 600,
+      "tracking": "0.10em",
+      "caps": true
+    },
+    "hud-md": {
+      "size": 17,
+      "line": 22,
+      "weight": 700,
+      "tracking": "0.08em",
+      "caps": true
+    },
+    "hud-lg": {
+      "size": 25,
+      "line": 28,
+      "weight": 700,
+      "tracking": "0.14em",
+      "caps": true
+    },
+    "hud-xl": {
+      "size": 30,
+      "line": 32,
+      "weight": 700,
+      "tracking": "0.04em",
+      "caps": false
+    }
+  },
+  "font": {
+    "sans": "'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "hud": "'Chakra Petch', 'Atkinson Hyperlegible Next', system-ui, sans-serif",
+    "doc": "'Atkinson Hyperlegible Next', system-ui, sans-serif",
+    "mono": "ui-monospace, 'JetBrains Mono', Menlo, monospace",
+    "signature": "'Caveat', cursive",
+    "_roles": "sans = corpo e tudo o que se lê (nomes de arquivo, descrições, erros, formulários); hud = títulos de barra, rótulos de seção, marca, códigos de formato, botão dourado e números de andamento; doc = nome do documento, agora a mesma Atkinson do corpo, em negrito (classe mantida para não quebrar as telas); signature = assinatura digitada.",
+    "_licenses": "Atkinson Hyperlegible Next: SIL OFL 1.1, public/fonts/AtkinsonHyperlegibleNext-VF.ttf (variável 200-800) com OFL-AtkinsonHyperlegibleNext.txt. Chakra Petch (Cadson Demak): SIL OFL 1.1, public/fonts/ChakraPetch-SemiBold.ttf (600) e ChakraPetch-Bold.ttf (700) com OFL-ChakraPetch.txt. Arquivos locais, nada de CDN. Caveat NÃO está empacotada: a assinatura digitada usa o cursive do sistema."
+  },
+  "layout": {
+    "tap-min": 48,
+    "appbar": 56,
+    "bottomnav": 64,
+    "toolbar": 52,
+    "sheet-max": 640,
+    "content-max": 960,
+    "thumb-list-w": 40,
+    "thumb-list-h": 52,
+    "thumb-grid-min": 148,
+    "preview-page-w": 120,
+    "toast-bottom": 80,
+    "rail-desktop": 80,
+    "sidebar-desktop": 280,
+    "breakpoints": {
+      "sm": 600,
+      "md": 840,
+      "lg": 1200
+    },
+    "cena-alta": 286,
+    "cena-media": 214,
+    "cena-logo": 236,
+    "cena-baixa": 252
+  },
+  "colors": [
+    "bg",
+    "surface",
+    "surface-2",
+    "surface-3",
+    "barra",
+    "border",
+    "linha-luz",
+    "linha-meia",
+    "border-input",
+    "text",
+    "text-muted",
+    "accent",
+    "accent-soft",
+    "on-accent",
+    "on-accent-muted",
+    "ouro-claro",
+    "ouro-brasa",
+    "ouro-queimado",
+    "ouro-fundo",
+    "ouro-sombra",
+    "base-tecla",
+    "base-ouro",
+    "fita",
+    "on-fita",
+    "foco",
+    "danger",
+    "success",
+    "warning",
+    "viewer-bg",
+    "on-viewer",
+    "pro",
+    "on-pro",
+    "paper",
+    "on-paper-muted"
+  ],
+  "annot": {
+    "_about": "Cores das anotações dentro do PDF (conteúdo, não interface). Destaque usa opacidade 0.4 com blend multiply.",
+    "yellow": "#ffd400",
+    "green": "#5fd068",
+    "blue": "#4fb4ff",
+    "pink": "#ff6fb1",
+    "orange": "#ff9a2e",
+    "ink-black": "#111111",
+    "ink-blue": "#1f4fd1",
+    "ink-red": "#d42020"
+  },
+  "radius": [
+    "paper",
+    "sm",
+    "placa",
+    "md",
+    "lg",
+    "xl",
+    "pill"
+  ],
+  "shadow": [
+    "card",
+    "tecla",
+    "painel",
+    "placa",
+    "pop",
+    "barra",
+    "luz",
+    "brilho-ouro",
+    "paper"
+  ],
+  "gradient": [
+    "face",
+    "face-ouro",
+    "topo",
+    "medalha",
+    "fundo-app"
+  ],
+  "relief": {
+    "relevo": 5,
+    "afunda": 3
+  },
+  "motion": {
+    "fast": "120ms",
+    "base": "200ms",
+    "ease": "cubic-bezier(.2,.7,.2,1)",
+    "t": {
+      "rapido": "120ms",
+      "base": "200ms",
+      "tela": "300ms",
+      "tela-sai": "160ms",
+      "item": "260ms",
+      "aperta": "90ms",
+      "solta": "260ms",
+      "acorda": "900ms",
+      "pulso": "420ms",
+      "onda": "640ms",
+      "orbita-1": "14s",
+      "orbita-2": "23s",
+      "orbita-3": "9s",
+      "globo": "26s",
+      "instr-1": "80s",
+      "instr-2": "46s",
+      "halo": "5s"
+    },
+    "curva": {
+      "padrao": "cubic-bezier(.2,.7,.2,1)",
+      "entra": "cubic-bezier(.05,.7,.1,1)",
+      "sai": "cubic-bezier(.3,0,.8,.15)",
+      "mola": "cubic-bezier(.34,1.56,.64,1)",
+      "tecla": "cubic-bezier(.3,2.2,.5,1)"
+    },
+    "cena": {
+      "paralaxeGraus": 13,
+      "paralaxeSuave": 0.14,
+      "inclinaCartaoGraus": 5,
+      "telaPerspectivaPx": 900,
+      "telaFundoPx": 90,
+      "telaLadoPx": 34,
+      "telaGiroGraus": 7,
+      "itemPassoMs": 26,
+      "itemTetoMs": 220,
+      "itemSobePx": 14,
+      "itemFundoPx": 40,
+      "itemGiroGraus": 9,
+      "acordaGraus": 80,
+      "acordaLuz": 0.6,
+      "orbitaGanho": 1.6,
+      "orbitaDegrau": 0.1,
+      "seguirMs": 140,
+      "ondaFraca": 1.45,
+      "ondaForte": 1.9,
+      "seloAtrasoMs": 140,
+      "folgaToquePx": 16
+    }
+  }
+}

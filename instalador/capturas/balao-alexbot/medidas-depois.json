@@ -1,0 +1,197 @@
+[
+ {
+  "visibilidade": "visible",
+  "temFoco": true,
+  "pixelsOpacos": 8530,
+  "erroLeitura": null,
+  "reduzir": "(sem)",
+  "pagina": "boas-vindas",
+  "plataforma": "pc",
+  "janela": {
+   "w": 960,
+   "h": 700
+  },
+  "canvas": {
+   "largura": 92,
+   "altura": 145,
+   "top": 117.921875,
+   "left": 404.5
+  },
+  "bocaY": 155.74796195652175,
+  "balao": {
+   "top": 72,
+   "bottom": 173.75,
+   "left": 88,
+   "right": 396.5,
+   "altura": 101.75,
+   "largura": 308.5
+  },
+  "pontaCentroY": 154.75,
+  "pontaCentroX": 396.5,
+  "diferencaPx": -1,
+  "foto": "depois-960x700-boas-vindas.png"
+ },
+ {
+  "visibilidade": "visible",
+  "temFoco": true,
+  "pixelsOpacos": 8515,
+  "erroLeitura": null,
+  "reduzir": "(sem)",
+  "pagina": "canto",
+  "plataforma": "pc",
+  "janela": {
+   "w": 960,
+   "h": 700
+  },
+  "canvas": {
+   "largura": 92,
+   "altura": 145,
+   "top": 547,
+   "left": 845
+  },
+  "bocaY": 584.8260869565217,
+  "balao": {
+   "top": 470.578125,
+   "bottom": 602.828125,
+   "left": 605,
+   "right": 845,
+   "altura": 132.25,
+   "largura": 240
+  },
+  "pontaCentroY": 583.828125,
+  "pontaCentroX": 845,
+  "diferencaPx": -1,
+  "abriuBotao": true,
+  "foto": "depois-960x700-canto.png"
+ },
+ {
+  "visibilidade": "visible",
+  "temFoco": true,
+  "pixelsOpacos": 8562,
+  "erroLeitura": null,
+  "reduzir": "(sem)",
+  "pagina": "boas-vindas",
+  "plataforma": "pc",
+  "janela": {
+   "w": 1090,
+   "h": 775
+  },
+  "canvas": {
+   "largura": 92,
+   "altura": 145,
+   "top": 117.921875,
+   "left": 537.5
+  },
+  "bocaY": 155.74796195652175,
+  "balao": {
+   "top": 72,
+   "bottom": 173.75,
+   "left": 224,
+   "right": 529.5,
+   "altura": 101.75,
+   "largura": 305.5
+  },
+  "pontaCentroY": 154.75,
+  "pontaCentroX": 529.5,
+  "diferencaPx": -1,
+  "foto": "depois-1090x775-boas-vindas.png"
+ },
+ {
+  "visibilidade": "visible",
+  "temFoco": true,
+  "pixelsOpacos": 8511,
+  "erroLeitura": null,
+  "reduzir": "(sem)",
+  "pagina": "canto",
+  "plataforma": "pc",
+  "janela": {
+   "w": 1090,
+   "h": 775
+  },
+  "canvas": {
+   "largura": 92,
+   "altura": 145,
+   "top": 622,
+   "left": 975
+  },
+  "bocaY": 659.8260869565217,
+  "balao": {
+   "top": 584.078125,
+   "bottom": 677.828125,
+   "left": 735,
+   "right": 975,
+   "altura": 93.75,
+   "largura": 240
+  },
+  "pontaCentroY": 658.828125,
+  "pontaCentroX": 975,
+  "diferencaPx": -1,
+  "abriuBotao": true,
+  "foto": "depois-1090x775-canto.png"
+ },
+ {
+  "visibilidade": "visible",
+  "temFoco": true,
+  "pixelsOpacos": 8589,
+  "erroLeitura": null,
+  "reduzir": "(sem)",
+  "pagina": "boas-vindas",
+  "plataforma": "pc",
+  "janela": {
+   "w": 1920,
+   "h": 1080
+  },
+  "canvas": {
+   "largura": 92,
+   "altura": 145,
+   "top": 98.671875,
+   "left": 952.5
+  },
+  "bocaY": 136.49796195652175,
+  "balao": {
+   "top": 72,
+   "bottom": 154.5,
+   "left": 552.5,
+   "right": 944.5,
+   "altura": 82.5,
+   "largura": 392
+  },
+  "pontaCentroY": 135.50000381469727,
+  "pontaCentroX": 944.5,
+  "diferencaPx": -1,
+  "foto": "depois-1920x1080-boas-vindas.png"
+ },
+ {
+  "visibilidade": "visible",
+  "temFoco": true,
+  "pixelsOpacos": 8546,
+  "erroLeitura": null,
+  "reduzir": "(sem)",
+  "pagina": "canto",
+  "plataforma": "pc",
+  "janela": {
+   "w": 1920,
+   "h": 1080
+  },
+  "canvas": {
+   "largura": 92,
+   "altura": 145,
+   "top": 927,
+   "left": 1820
+  },
+  "bocaY": 964.8260869565217,
+  "balao": {
+   "top": 889.078125,
+   "bottom": 982.828125,
+   "left": 1580,
+   "right": 1820,
+   "altura": 93.75,
+   "largura": 240
+  },
+  "pontaCentroY": 963.828125,
+  "pontaCentroX": 1820,
+  "diferencaPx": -1,
+  "abriuBotao": true,
+  "foto": "depois-1920x1080-canto.png"
+ }
+]

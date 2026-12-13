@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Tema único, escuro (D118): a classe "dark" é fixa, não depende de JavaScript nem do tema do sistema. -->
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PDF</title>
+    <!-- Ícone e manifesto locais (D40). color-scheme e theme-color = fundo do tema único (token bg). -->
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#07090c" />
+  </head>
+  <body class="bg-bg text-text">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

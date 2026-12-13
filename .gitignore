@@ -1,0 +1,93 @@
+# .gitignore do repositório do PDF PC (raiz).
+# O que faz: impede que arquivos gerados, instaladores, chaves, dados locais e documentos internos entrem no git.
+# Como faz: cada linha é um padrão. Quando mais de um padrão casa com o mesmo arquivo, vale a regra que vem por último (igual ao git).
+# A pasta base-android tem o próprio .gitignore, que continua valendo dentro do app.
+
+# Dependências e saídas de build
+node_modules/
+dist/
+build/
+*.log
+
+# Executáveis, instaladores e pacotes prontos: ficam fora do git e vão como arquivo anexado de Release
+*.exe
+*.msi
+*.zip
+*.7z
+*.apk
+*.aab
+setup-pdf-pc.exe
+
+# Pastas de instalador e de ferramentas baixadas (só o registro de origem, ORIGEM.txt, entra)
+instalador/app/
+instalador/saida/
+ferramentas/*/*
+!ferramentas/*/ORIGEM.txt
+
+# Testes: saídas, perfis de teste (cookies, Local Storage) e capturas pesadas
+ferramentas-de-teste/**/saidas/
+ferramentas-de-teste/**/perfil*/
+ferramentas-de-teste/**/perfis*/
+ferramentas-de-teste/**/user-data*/
+Lixo/
+
+# Chaves, certificados privados, senhas e ambiente local
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.kdbx
+*.ovpn
+*.tok
+id_rsa
+id_ed25519
+id_ecdsa
+.env
+.env.*
+.netrc
+.git-credentials
+credentials*.json
+keystore.properties
+local.properties
+2fatores.json
+
+# Sistema
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.bak*
+
+# Código de origem Android e corpus de entradas maliciosas: ficam fora do repositório
+/origem-android/
+/base-android/tests/malicioso/
+
+# Rascunho de design, fora do repositório
+base-android/replica/
+
+# Relatórios internos de conferência, fora do repositório
+/conferencia-conversoes/
+
+# Documentos internos do projeto: fora do repositório. Ancorados na raiz, para não pegar código de mesmo nome.
+/docs/*
+!/docs/visual/
+/frentes/
+/RELATORIOS-DOS-AGENTES.md
+/QUESTIONARIO-DO-ALE.md
+/QUESTIONARIO-DO-ALE.html
+/ENQUETE-PARA-O-ALE.md
+/INDICE.md
+/INSIGHTS-DO-PROJETO.md
+/ORGANIZACAO.md
+/PLANO.md
+/REFERENCIAS.txt
+
+# Arquivos de configuração do npm: o da raiz e o do app entram (só configuração, sem token)
+!/.npmrc
+!/base-android/.npmrc
+
+# Arquivos .wsb reais têm caminho pessoal e ficam fora; entram só os .exemplo, com placeholder
+*.wsb
+!*.wsb.exemplo

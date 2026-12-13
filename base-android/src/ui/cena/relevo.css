@@ -1,0 +1,129 @@
+/* ==========================================================================
+   RELEVO (Prisma, Fase C onda 1): tecla, painel, placa, medalha e pilha do
+   protótipo aprovado. Usado por src/ui/relevo.tsx.
+
+   Luz da casa: de CIMA À ESQUERDA. Borda clara em cima e à esquerda; a
+   espessura e a sombra caem para baixo e para a direita.
+   Só tokens (cor --c-*, raio --r-*, sombra --sh-*, degradê --g-*, relevo
+   --relevo/--afunda, tempo --t-*, curva --curva-*). As únicas constantes
+   locais são as folhas de papel da pilha (decoração; fase-c-visual.md 1.2).
+   Só transform e opacity animam.
+   ========================================================================== */
+
+/* ---------- TECLA: base escura (espessura) + face que afunda + reflexo que segue o dedo ---------- */
+.rv-tecla {
+  --gx: 50%; --gy: 50%;
+  position: relative; display: block; width: 100%; margin: 0; padding: 0 0 var(--relevo); border: 0;
+  border-radius: var(--r-md); background: rgb(var(--c-base-tecla)); color: rgb(var(--c-text));
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer; box-shadow: var(--sh-tecla);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-drag: none;
+  user-select: none; -webkit-user-select: none;
+}
+.rv-tecla:focus-visible { outline: 3px solid rgb(var(--c-foco)); outline-offset: 3px; }
+
+.rv-face {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 9px 12px;
+  border-radius: var(--r-md); overflow: hidden; background: var(--g-face);
+  border: 1px solid rgb(var(--c-border)); border-top-color: rgb(var(--c-linha-luz)); border-left-color: rgb(var(--c-linha-meia));
+  box-shadow: var(--sh-luz);
+  transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--rv-curso, 0px));
+  transition: transform var(--t-solta) var(--curva-tecla);   /* volta com mola */
+}
+.rv-face--centro { justify-content: center; text-align: center; }
+/* reflexo: disco de luz dourada sob o dedo (só a opacidade anima) */
+.rv-face::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 180px; height: 180px; margin: -90px 0 0 -90px;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgb(var(--c-ouro-claro) / .3), rgb(var(--c-ouro-claro) / 0));
+  transform: translate(var(--gx), var(--gy)); transition: opacity var(--t-base) linear;
+}
+
+/* aperto: afunda depressa. data-toque e data-reflexo vêm do useToque do Ritmo (resposta no próprio
+   pointerdown); :active cobre o teclado. data-toque="solta" = o dedo saiu sem soltar: toque cancelado. */
+.rv-tecla:active .rv-face, .rv-tecla[data-toque="apertada"] .rv-face { --rv-curso: var(--afunda); }
+.rv-tecla[data-toque="solta"] .rv-face, .rv-tecla[data-toque="solta"]:active .rv-face { --rv-curso: 0px; }
+.rv-tecla:active .rv-face, .rv-tecla[data-toque="apertada"] .rv-face {
+  transition-duration: var(--t-aperta); transition-timing-function: var(--curva);
+}
+.rv-tecla:active .rv-face::after, .rv-tecla[data-reflexo] .rv-face::after { opacity: 1; transition-duration: var(--t-aperta); }
+
+/* variantes */
+.rv-tecla--borda-ouro .rv-face { border-color: rgb(var(--c-accent)); }
+.rv-tecla--ouro { background: rgb(var(--c-base-ouro)); }
+.rv-tecla--ouro .rv-face {
+  background: var(--g-face-ouro); color: rgb(var(--c-on-accent)); font-weight: 700;
+  border-color: rgb(var(--c-ouro-brasa)) rgb(var(--c-ouro-queimado)) rgb(var(--c-ouro-fundo)) rgb(var(--c-ouro-claro));
+}
+.rv-tecla--ouro .rv-face::after { background: radial-gradient(closest-side, rgb(var(--c-ouro-brasa) / .7), rgb(var(--c-ouro-brasa) / 0)); }
+
+/* desligada: sem relevo de toque, sem sombra, texto apagado (o estado também vai no atributo, não só na cor) */
+.rv-tecla:disabled, .rv-tecla[aria-disabled="true"] { cursor: default; box-shadow: none; background: rgb(var(--c-base-tecla)); }
+.rv-tecla:disabled .rv-face, .rv-tecla[aria-disabled="true"] .rv-face {
+  --rv-curso: 0px; background: rgb(var(--c-surface)); color: rgb(var(--c-text-muted)); border-color: rgb(var(--c-border)); font-weight: inherit;
+}
+.rv-tecla:disabled .rv-face::after, .rv-tecla[aria-disabled="true"] .rv-face::after { opacity: 0; }
+
+/* duas linhas de texto dentro de tecla ou painel */
+.rv-linhas { flex: 1; min-width: 0; display: block; }
+.rv-linhas__t1 { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.rv-linhas__t2 { display: block; color: rgb(var(--c-text-muted)); }
+.rv-tecla--ouro .rv-linhas__t2 { color: rgb(var(--c-on-accent-muted)); }
+.rv-tecla:disabled .rv-linhas__t2, .rv-tecla[aria-disabled="true"] .rv-linhas__t2 { color: rgb(var(--c-text-muted)); }
+
+/* ---------- PAINEL: a mesma face, parada (sem toque) ---------- */
+.rv-painel {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-md);
+  background: var(--g-face); color: rgb(var(--c-text));
+  border: 1px solid rgb(var(--c-border)); border-top-color: rgb(var(--c-linha-luz)); border-left-color: rgb(var(--c-linha-meia));
+  box-shadow: var(--sh-painel);
+}
+
+/* ---------- PLACA: rótulo sólido sobre a cena, borda dourada ---------- */
+.rv-placa {
+  display: inline-flex; flex-direction: column; align-items: center; min-width: 112px; padding: 5px 12px 6px;
+  border-radius: var(--r-placa); text-align: center;
+  background: linear-gradient(160deg, rgb(var(--c-surface) / .96), rgb(var(--c-bg) / .96));
+  border: 1px solid rgb(var(--c-accent)); border-bottom-color: rgb(var(--c-ouro-fundo));
+  box-shadow: var(--sh-placa);
+}
+.rv-placa--justa { min-width: 0; padding: 4px 10px 5px; }
+.rv-placa__titulo { display: block; color: rgb(var(--c-ouro-claro)); white-space: nowrap; }
+.rv-placa__legenda { display: block; color: rgb(var(--c-text)); }
+
+/* ---------- MEDALHA: mini esfera dourada em relevo, com ícone ---------- */
+.rv-medalha {
+  flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  color: rgb(var(--c-on-accent)); background: var(--g-medalha);
+  box-shadow: inset -3px -4px 6px rgb(0 0 0 / .45), 2px 4px 8px rgb(0 0 0 / .6), 0 0 0 1px rgb(var(--c-ouro-claro) / .4);
+}
+
+/* ---------- PILHA: três folhas em perspectiva (decoração ao lado do nome do arquivo) ---------- */
+.rv-pilha {
+  --pl-1: #8d8778; --pl-2: #c4bead; --pl-3a: #fffaf0; --pl-3b: #d6cfbf;   /* papel: constantes locais */
+  flex: none; position: relative; display: block; width: 38px; height: 48px; perspective: 260px;
+}
+.rv-pilha > span { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-30deg) rotateX(10deg); }
+.rv-pilha i { position: absolute; inset: 3px 5px; border-radius: var(--r-paper); background: var(--pl-1); box-shadow: 2px 3px 4px rgb(0 0 0 / .5); }
+.rv-pilha i:nth-child(2) { background: var(--pl-2); transform: translateZ(8px); }
+.rv-pilha i:nth-child(3) {
+  background: linear-gradient(160deg, var(--pl-3a), rgb(var(--c-text)) 60%, var(--pl-3b));
+  transform: translateZ(16px); border-top: 5px solid rgb(var(--c-accent));
+}
+.rv-pilha--grande { width: 64px; height: 80px; perspective: 420px; }
+.rv-pilha--grande i:nth-child(2) { transform: translateZ(13px); }
+.rv-pilha--grande i:nth-child(3) { transform: translateZ(26px); border-top-width: 8px; }
+
+/* ---------- REDUZIR ANIMAÇÕES: a face ainda afunda (informa o aperto), mas sem mola nem esmaecer ---------- */
+html[data-reduzir-animacoes="1"] .rv-face, html[data-reduzir-animacoes="1"] .rv-face::after { transition: none; }
+/* No PC (html[data-plataforma="pc"]) a preferência do Windows não vale: só o interruptor do app. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-plataforma="pc"]) .rv-face, html:not([data-plataforma="pc"]) .rv-face::after { transition: none; }
+}
+
+/* ---------- VOLUME: o nome com espessura da tela Sobre (fase-c-visual 6.6). Texto plano; a espessura são
+   sombras fixas descendo para a direita, o lado oposto à luz. Sem animação. Tamanho e fonte vêm de text-hud-xl. ---------- */
+.rv-volume {
+  display: block; color: rgb(var(--c-ouro-claro)); letter-spacing: .03em; line-height: 1.2; padding-bottom: 10px;
+  text-shadow: .5px 1px 0 rgb(var(--c-accent)), 1px 2px 0 rgb(var(--c-ouro-queimado)), 1.5px 3px 0 rgb(var(--c-ouro-fundo)),
+    2px 4px 0 rgb(var(--c-base-ouro)), 2.5px 5px 0 rgb(var(--c-ouro-sombra)), 5px 11px 12px rgb(0 0 0 / .75);
+}

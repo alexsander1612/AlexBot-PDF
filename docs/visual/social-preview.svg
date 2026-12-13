@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  social-preview.svg - Imagem de compartilhamento do repositório do PDF PC (1280 x 640).
+  Para que serve: a imagem que o GitHub mostra ao compartilhar o link. Quem usa: Tiago (Settings > Social preview).
+  Feito por: Íris, designer e artista visual, Engenharia (Interface) (design-engenharia-iris).
+
+  ATENÇÃO: o GitHub exige PNG ou JPG (até 1 MB) enviado em Settings. Este SVG não é aceito direto.
+  Conversão proposta (não executada; precisa do sim do Alex e da auditoria do Dante):
+    rsvg-convert (librsvg, LGPL-2.1+): rsvg-convert -w 1280 -h 640 social-preview.svg -o social-preview.png
+  Margem de segurança: conteúdo dentro de 40 px de cada borda.
+  Sem script, sem fonte externa, sem imagem externa. Texto em Segoe UI ou Arial (genérica).
+  Sem mascote: falta o desenho aprovado em PNG (ver o relatório).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="PDF PC: leitor e editor de PDF gratuito para Windows, de código aberto">
+  <defs>
+    <!-- Brilho dourado suave no centro (decoração). -->
+    <radialGradient id="brilho" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E9B44C" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E9B44C" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Esfera dourada, mesmo tom do ícone do app. -->
+    <radialGradient id="esfera" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#FFF3C4"/>
+      <stop offset="0.3" stop-color="#FFD27A"/>
+      <stop offset="0.7" stop-color="#BB8726"/>
+      <stop offset="1" stop-color="#5E3F0C"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fundo escuro do protótipo (--c-bg). -->
+  <rect x="0" y="0" width="1280" height="640" fill="#07090C"/>
+  <circle cx="640" cy="200" r="300" fill="url(#brilho)"/>
+
+  <!-- Órbita de trás (ouro claro). -->
+  <ellipse cx="640" cy="200" rx="160" ry="50" transform="rotate(-18 640 200)" fill="none" stroke="#FFD27A" stroke-width="4" stroke-opacity="0.55"/>
+  <!-- Esfera principal. -->
+  <circle cx="640" cy="200" r="110" fill="url(#esfera)"/>
+  <!-- Órbita da frente (ciano). -->
+  <ellipse cx="640" cy="200" rx="150" ry="46" transform="rotate(24 640 200)" fill="none" stroke="#3FD0C9" stroke-width="5"/>
+  <circle cx="789" cy="162" r="7" fill="#3FD0C9"/>
+
+  <!-- Wordmark "PDF PC" em traços chanfrados, escala 2, centralizado (largura 596). -->
+  <g transform="translate(342 330) scale(2)" fill="none" stroke="#FFD27A" stroke-width="12" stroke-linejoin="miter" stroke-linecap="square">
+    <polyline points="6,60 6,6 30,6 36,12 36,24 30,30 6,30"/>
+    <polyline points="66,6 84,6 96,18 96,42 84,54 66,54 66,6"/>
+    <polyline points="158,6 126,6 126,60"/>
+    <polyline points="126,33 150,33"/>
+    <polyline points="206,60 206,6 230,6 236,12 236,24 230,30 206,30"/>
+    <polyline points="298,6 278,6 266,18 266,42 278,54 298,54"/>
+  </g>
+
+  <!-- Linhas de apoio, centralizadas, dentro da margem de 40 px. -->
+  <text x="640" y="512" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="30" font-weight="600" fill="#F2EDE2">Leitor e editor de PDF gratuito para Windows</text>
+  <text x="640" y="556" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="24" fill="#A39C8C">Código aberto (licença MIT) · Seus arquivos ficam neste PC</text>
+</svg>

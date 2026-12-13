@@ -1,0 +1,14 @@
+node_modules
+dist
+android/app/build
+android/.gradle
+android/build
+android/app/src/main/assets/public
+android/local.properties
+*.apk
+*.aab
+# Chaves de assinatura nunca vão para o git (A9). A de release fica em ~/.chaves-pdf.
+*.jks
+*.keystore
+keystore.properties
+public/vendor

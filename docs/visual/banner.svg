@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  banner.svg - Banner do topo do README do PDF PC (1280 x 320).
+  Para que serve: cabeçalho do README, em <img>. Quem usa: README.md (Tiago).
+  Feito por: Íris, designer e artista visual, Engenharia (Interface) (design-engenharia-iris).
+
+  Regras do arquivo:
+  - Só vetor. Sem script, sem foreignObject, sem imagem externa, sem fonte externa.
+  - Texto em 'Segoe UI' ou Arial (fonte genérica do sistema). A Chakra Petch não vai embutida,
+    porque o GitHub não carrega fonte externa dentro de SVG.
+  - O wordmark "PDF PC" é desenhado com traços chanfrados (sem fonte), no estilo da Chakra Petch.
+  - Fundo próprio (#07090C) com borda, para ficar legível no tema claro e no escuro do GitHub.
+  - Cores vêm de prototipo-desktop\css\tokens.css: fundo 7 9 12, ouro 233 180 76, ciano 63 208 201.
+  - Contraste (WCAG, sobre #07090C): texto #F2EDE2 ~17:1; ouro claro #FFD27A ~14:1;
+    ouro #E9B44C ~10,5:1; texto secundário #A39C8C ~7,3:1. Todos passam AA (4,5:1).
+  - Texto alternativo sugerido: "PDF PC: leitor e editor de PDF gratuito para Windows, de código aberto."
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="PDF PC: leitor e editor de PDF gratuito para Windows, de código aberto">
+  <defs>
+    <!-- Brilho dourado suave atrás da esfera (só decoração, opacidade baixa). -->
+    <radialGradient id="brilho" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E9B44C" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E9B44C" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Esfera dourada: luz no alto à esquerda, escurecendo para a borda. Mesmo tom do ícone do app. -->
+    <radialGradient id="esfera" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#FFF3C4"/>
+      <stop offset="0.3" stop-color="#FFD27A"/>
+      <stop offset="0.7" stop-color="#BB8726"/>
+      <stop offset="1" stop-color="#5E3F0C"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fundo próprio com borda: funciona no tema claro e no escuro do GitHub. -->
+  <rect x="1" y="1" width="1278" height="318" rx="18" fill="#07090C" stroke="#2A2F38" stroke-width="2"/>
+
+  <!-- Brilho atrás da esfera. -->
+  <circle cx="200" cy="160" r="170" fill="url(#brilho)"/>
+
+  <!-- Órbita de trás (ouro claro, traço fino). Fica atrás da esfera. -->
+  <ellipse cx="200" cy="160" rx="118" ry="38" transform="rotate(-18 200 160)" fill="none" stroke="#FFD27A" stroke-width="3" stroke-opacity="0.55"/>
+
+  <!-- Esfera principal. -->
+  <circle cx="200" cy="160" r="84" fill="url(#esfera)"/>
+
+  <!-- Órbita da frente (ciano, a cor de foco do app). Passa por cima da esfera. -->
+  <ellipse cx="200" cy="160" rx="112" ry="34" transform="rotate(24 200 160)" fill="none" stroke="#3FD0C9" stroke-width="4"/>
+
+  <!-- Ponto ciano na órbita, como no ícone do app. -->
+  <circle cx="312" cy="124" r="6" fill="#3FD0C9"/>
+
+  <!-- Wordmark "PDF PC" em traços chanfrados (sem fonte). Traço 12 em escala 1,5. -->
+  <!-- Cada letra é um polígono aberto; linejoin miter mantém os cantos retos. -->
+  <g transform="translate(430 96) scale(1.5)" fill="none" stroke="#FFD27A" stroke-width="12" stroke-linejoin="miter" stroke-linecap="square">
+    <!-- P -->
+    <polyline points="6,60 6,6 30,6 36,12 36,24 30,30 6,30"/>
+    <!-- D -->
+    <polyline points="66,6 84,6 96,18 96,42 84,54 66,54 66,6"/>
+    <!-- F -->
+    <polyline points="158,6 126,6 126,60"/>
+    <polyline points="126,33 150,33"/>
+    <!-- P (de PC) -->
+    <polyline points="206,60 206,6 230,6 236,12 236,24 230,30 206,30"/>
+    <!-- C -->
+    <polyline points="298,6 278,6 266,18 266,42 278,54 298,54"/>
+  </g>
+
+  <!-- Linha de apoio: o que o app é (texto de fonte genérica). -->
+  <text x="430" y="228" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="26" font-weight="600" fill="#F2EDE2">Leitor e editor de PDF gratuito para Windows</text>
+  <!-- Linha secundária: licença e privacidade, só com o que é verdade. Cor secundária #A39C8C. -->
+  <text x="430" y="266" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#A39C8C">Código aberto (licença MIT) · Seus arquivos ficam neste PC</text>
+</svg>

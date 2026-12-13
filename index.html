@@ -1,0 +1,27 @@
+<!--
+  Página de reserva do PDF PC (raiz do projeto). O main.js só a carrega se o app compilado
+  (base-android\dist\index.html) não existir, por exemplo num clone sem "npm run build".
+  Mostra só um aviso: o app de verdade é o que está em base-android. O texto é antigo ("Esqueleto",
+  "Em construção"); a troca é uma decisão do coordenador, por isso não foi mudada nesta faxina.
+  A CSP abaixo deixa só estilo embutido e imagens locais; nada de script nem de rede.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>PDF PC</title>
+  <style>
+    body { margin: 0; display: grid; place-items: center; min-height: 100vh;
+           background: #0b0b0b; color: #d4af37; font-family: system-ui, sans-serif; }
+    main { text-align: center; }
+    p { color: #bbb; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PDF PC</h1>
+    <p>Esqueleto do aplicativo de computador. Em construção.</p>
+  </main>
+</body>
+</html>

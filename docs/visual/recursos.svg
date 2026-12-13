@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  recursos.svg - Grade de recursos do PDF PC (1280 x 404), 6 cartões com ícone e rótulo.
+  Para que serve: seção "Recursos" do README. Quem usa: Tiago (README.md), em <img>.
+  Feito por: Íris, designer e artista visual, Engenharia (Interface) (design-engenharia-iris).
+
+  Regras do arquivo:
+  - Ícones próprios, em traço (sem fonte, sem imagem externa, sem script). Cor do traço ouro #E9B44C.
+  - Cartões #10141A com borda #2A2F38, sobre fundo #07090C (funciona nos temas claro e escuro).
+  - Contraste (WCAG): título #F2EDE2 sobre #10141A ~16:1; descrição #A39C8C ~6,8:1; ouro ~9,8:1. Passa AA.
+  - Lista de recursos: nomes tirados das pastas de ferramentas do projeto (base-android\src\tools:
+    split, merge, compress, protect, convert, organize, images). OCR NÃO entrou: não encontrei no código
+    (sem prova, fica de fora). As descrições são curtas e precisam ser conferidas contra o app de Windows.
+  - Texto alternativo sugerido: "Recursos do PDF PC: ler e abrir, juntar, dividir, comprimir, proteger com senha e converter."
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="404" viewBox="0 0 1280 404" role="img" aria-label="Recursos do PDF PC: ler e abrir, juntar, dividir, comprimir, proteger com senha e converter">
+  <!-- Fundo escuro do protótipo (--c-bg). -->
+  <rect x="0" y="0" width="1280" height="404" fill="#07090C"/>
+
+  <!-- Cartão 1: Ler e abrir (x 40, y 40). -->
+  <!-- Cada cartão: retângulo com canto arredondado, ícone de 56 px em traço e dois textos. -->
+  <rect x="40" y="40" width="376" height="150" rx="14" fill="#10141A" stroke="#2A2F38" stroke-width="2"/>
+  <!-- Ícone: livro aberto (abrir/ler). -->
+  <g transform="translate(68 84)" fill="none" stroke="#E9B44C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12 Q16 8 28 14 Q40 8 52 12 V46 Q40 42 28 48 Q16 42 4 46 Z"/>
+    <path d="M28 14 V48"/>
+  </g>
+  <text x="148" y="112" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#F2EDE2">Ler e abrir</text>
+  <text x="148" y="142" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">Abra um PDF e navegue</text>
+  <text x="148" y="166" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">pelas páginas.</text>
+
+  <!-- Cartão 2: Juntar (x 452, y 40). -->
+  <rect x="452" y="40" width="376" height="150" rx="14" fill="#10141A" stroke="#2A2F38" stroke-width="2"/>
+  <!-- Ícone: duas folhas que se juntam (juntar). -->
+  <g transform="translate(480 84)" fill="none" stroke="#E9B44C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="6" width="22" height="30" rx="2"/>
+    <rect x="29" y="20" width="22" height="30" rx="2"/>
+  </g>
+  <text x="560" y="112" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#F2EDE2">Juntar</text>
+  <text x="560" y="142" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">Una vários PDFs</text>
+  <text x="560" y="166" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">em um arquivo só.</text>
+
+  <!-- Cartão 3: Dividir (x 864, y 40). -->
+  <rect x="864" y="40" width="376" height="150" rx="14" fill="#10141A" stroke="#2A2F38" stroke-width="2"/>
+  <!-- Ícone: folha com linha tracejada de corte (dividir). -->
+  <g transform="translate(892 84)" fill="none" stroke="#E9B44C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="4" width="36" height="48" rx="2"/>
+    <path d="M28 0 V56" stroke-dasharray="4 4"/>
+  </g>
+  <text x="972" y="112" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#F2EDE2">Dividir</text>
+  <text x="972" y="142" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">Separe páginas em</text>
+  <text x="972" y="166" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">arquivos novos.</text>
+
+  <!-- Cartão 4: Comprimir (x 40, y 214). -->
+  <rect x="40" y="214" width="376" height="150" rx="14" fill="#10141A" stroke="#2A2F38" stroke-width="2"/>
+  <!-- Ícone: setas para dentro dos cantos (comprimir). -->
+  <g transform="translate(68 258)" fill="none" stroke="#E9B44C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 6 L22 22 M22 12 V22 H12"/>
+    <path d="M50 6 L34 22 M34 12 V22 H44"/>
+    <path d="M6 50 L22 34 M22 44 V34 H12"/>
+    <path d="M50 50 L34 34 M34 44 V34 H44"/>
+  </g>
+  <text x="148" y="286" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#F2EDE2">Comprimir</text>
+  <text x="148" y="316" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">Reduza o tamanho</text>
+  <text x="148" y="340" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">do arquivo.</text>
+
+  <!-- Cartão 5: Proteger com senha (x 452, y 214). -->
+  <rect x="452" y="214" width="376" height="150" rx="14" fill="#10141A" stroke="#2A2F38" stroke-width="2"/>
+  <!-- Ícone: cadeado (proteger). -->
+  <g transform="translate(480 258)" fill="none" stroke="#E9B44C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="26" width="32" height="24" rx="3"/>
+    <path d="M20 26 V18 a8 8 0 0 1 16 0 V26"/>
+  </g>
+  <text x="560" y="286" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#F2EDE2">Proteger</text>
+  <text x="560" y="316" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">Coloque senha no PDF.</text>
+
+  <!-- Cartão 6: Converter (x 864, y 214). -->
+  <rect x="864" y="214" width="376" height="150" rx="14" fill="#10141A" stroke="#2A2F38" stroke-width="2"/>
+  <!-- Ícone: duas setas opostas (converter). -->
+  <g transform="translate(892 258)" fill="none" stroke="#E9B44C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 20 H46 L38 12"/>
+    <path d="M48 36 H10 L18 44"/>
+  </g>
+  <text x="972" y="286" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#F2EDE2">Converter</text>
+  <text x="972" y="316" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">Converta arquivos</text>
+  <text x="972" y="340" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#A39C8C">entre formatos.</text>
+</svg>

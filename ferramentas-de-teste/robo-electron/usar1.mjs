@@ -1,0 +1,10 @@
+import { abrir } from './cdp.mjs';
+import { fileURLToPath } from 'node:url'; import { mkdirSync } from 'node:fs';
+const sp = fileURLToPath(new URL('./saidas', import.meta.url)); mkdirSync(sp, { recursive: true });
+const app = await abrir(undefined);
+await new Promise(r => setTimeout(r, 4000));
+console.log('URL:', await app.js('location.href'));
+console.log('Texto:', (await app.js('document.body.innerText')).slice(0, 400).replace(/\n+/g, ' | '));
+await app.foto(`${sp}/tela1.png`);
+console.log('botões:', await app.js(`[...document.querySelectorAll('button,a,input[type=file]')].slice(0,15).map(e=>e.tagName+':'+(e.innerText||e.getAttribute('aria-label')||e.type||'').slice(0,30)).join(' | ')`));
+app.fechar();

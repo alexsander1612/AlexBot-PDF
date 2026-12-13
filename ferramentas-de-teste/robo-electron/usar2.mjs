@@ -1,0 +1,13 @@
+import { abrir } from './cdp.mjs';
+import { fileURLToPath } from 'node:url'; import { mkdirSync } from 'node:fs';
+const sp = fileURLToPath(new URL('./saidas', import.meta.url)); mkdirSync(sp, { recursive: true });
+const app = await abrir(undefined);
+const esp = ms => new Promise(r => setTimeout(r, ms));
+await esp(3500);
+await app.js(`[...document.querySelectorAll('button')].find(b=>/Entendi/.test(b.innerText))?.click()`);
+await esp(2500);
+console.log('URL:', await app.js('location.hash'));
+console.log('Texto:', (await app.js('document.body.innerText')).slice(0, 300).replace(/\n+/g, ' | '));
+console.log('controles:', await app.js(`[...document.querySelectorAll('button,a,input')].slice(0,25).map(e=>e.tagName+':'+((e.innerText||e.getAttribute('aria-label')||e.type||'').trim().slice(0,28))).join(' | ')`));
+await app.foto(`${sp}/tela2.png`);
+app.fechar();

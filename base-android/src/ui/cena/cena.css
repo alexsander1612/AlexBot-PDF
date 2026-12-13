@@ -1,0 +1,253 @@
+/* ==========================================================================
+   CENA 3D (Prisma, Fase C onda 1): a cena do protótipo aprovado (D116/D118),
+   agora como peça do app. Usada por src/ui/cena/Cena3D.tsx.
+
+   Luz da casa: de CIMA À ESQUERDA (brilho da esfera em 32% 26%).
+
+   .cena3d          = a câmera (perspective). Recebe o ponteiro (paralaxe).
+   .cena3d__palco   = o mundo (preserve-3d). Gira um pouco com --px/--py.
+   Dentro: instrumentos (atrás), chão, halo, marcas e onda (só no andamento),
+   órbitas com satélites, globo de arame e núcleo.
+
+   NÓS 3D (carregam preserve-3d): __palco, __orbita, __acorda, __giro, __sat,
+   __contra, __globo, __eixo e __nucleo. NUNCA ponha neles opacity menor que 1,
+   filter, overflow, mask, clip-path, mix-blend-mode nem contain: paint: a cena
+   achata. Só as FOLHAS (sem filho em 3D) usam opacidade, e só as mesmas do
+   protótipo aprovado: halo, brasa, brilho, onda, clarão, chão e o corpo do núcleo.
+
+   Cor: tokens (--c-*). As constantes abaixo são decoração local da cena,
+   declaradas num bloco só (fase-c-visual.md, 1.2). Tempo e curva: tokens
+   --t-* e --curva-* (sem valor de reserva: se o token faltar, a peça fica
+   parada na pose final, que é completa).
+   ========================================================================== */
+
+.cena3d {
+  /* constantes locais (só decoração) */
+  --cz-esfera-1: #3a4350; --cz-esfera-2: #1c232d; --cz-esfera-3: #0c1016; --cz-esfera-4: #040506;
+  --cz-brasa-fim: #0d0903;
+  --cz-traco: #6b5a2e; --cz-marca: #3b3423;
+  --cz-sat-luz: #eafffd; --cz-sat-sombra: #0d5a56;
+  --cz-arame: 255 236 190;
+  --cz-acorda: 80deg;          /* quanto os satélites "correm atrás" ao chegar */
+
+  /* estado (escrito pelo componente) */
+  --k: 1; --px: 0deg; --py: 0deg; --nx: 0; --ny: 0; --p: 1;
+
+  position: relative; height: 286px; perspective: 700px; perspective-origin: 50% 46%;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.cena3d--media { height: 214px; --k: .66; perspective-origin: 50% 40%; }
+.cena3d--logo { height: 236px; --k: .74; }
+@media (max-height: 780px) {
+  .cena3d--alta, .cena3d--progresso { height: 252px; --k: .9; }
+}
+
+.cena3d__palco {
+  position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none;
+  transform: scale(var(--k)) rotateX(var(--px)) rotateY(var(--py));
+}
+.cena3d--media .cena3d__palco, .cena3d--logo .cena3d__palco { bottom: 34px; }
+
+/* tudo no palco é centrado e tem diâmetro --d */
+.cena3d__c {
+  position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+}
+
+/* anéis de instrumento: planos, de frente, em profundidades diferentes */
+.cena3d__instr { --z: -70px; transform: translateZ(var(--z)); overflow: visible; }
+.cena3d__instr--fundo { --d: 306px; --z: -90px; }
+.cena3d__instr--meio { --d: 214px; --z: -36px; }
+.cena3d__fio { fill: none; stroke: rgb(var(--c-border)); stroke-width: 1; }
+.cena3d__tracos { fill: none; stroke: var(--cz-traco); stroke-width: 6; stroke-dasharray: 1.2 8.4; }
+.cena3d__arco { fill: none; stroke: rgb(var(--c-accent)); stroke-width: 3; stroke-linecap: round; }
+.cena3d__arco--fino { stroke: rgb(var(--c-ouro-claro) / .7); stroke-width: 1.2; }
+.cena3d__agua { fill: none; stroke: rgb(var(--c-fita) / .75); stroke-width: 1; stroke-dasharray: 2 7; }
+.cena3d__marca { stroke: rgb(var(--c-ouro-claro)); stroke-width: 2; stroke-linecap: round; }
+
+/* chão: grade deitada sob o núcleo, com o clarão dele (uma camada só, parada; folha) */
+.cena3d__chao {
+  --d: 350px; transform: translateY(112px) rotateX(80deg); border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(var(--c-ouro-claro) / .5), rgb(var(--c-accent) / .14) 34%, transparent 62%),
+    repeating-linear-gradient(0deg, rgb(var(--c-accent) / .6) 0 1.5px, transparent 1.5px 34px),
+    repeating-linear-gradient(90deg, rgb(var(--c-fita) / .5) 0 1.5px, transparent 1.5px 34px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 96%);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent 96%);
+}
+
+/* halo: brilho atrás do núcleo, sempre de frente (só a opacidade anima; folha) */
+.cena3d__halo {
+  --d: 250px; border-radius: 50%;
+  transform: translateZ(-8px) rotateY(calc(var(--py) * -1)) rotateX(calc(var(--px) * -1));
+  background: radial-gradient(closest-side, rgb(var(--c-ouro-claro) / .42), rgb(var(--c-accent) / .16) 46%, rgb(var(--c-fita) / .06) 68%, transparent 100%);
+  opacity: calc(.35 + .65 * var(--p));
+}
+
+/* núcleo: esfera sombreada, sempre de frente (gira ao contrário do palco) */
+.cena3d__nucleo { --d: 138px; transform-style: preserve-3d; transform: rotateY(calc(var(--py) * -1)) rotateX(calc(var(--px) * -1)); }
+.cena3d__corpo {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 32% 26%, var(--cz-esfera-1) 0, var(--cz-esfera-2) 30%, var(--cz-esfera-3) 66%, var(--cz-esfera-4) 100%);
+  box-shadow: inset -10px -14px 26px rgb(0 0 0 / .6), inset 2px 3px 2px rgb(255 255 255 / .14), 0 0 0 1px rgb(var(--c-accent) / .35);
+}
+.cena3d__brasa {
+  position: absolute; inset: 0; border-radius: 50%; opacity: var(--p);
+  background:
+    radial-gradient(circle at 80% 84%, rgb(var(--c-fita) / .34), transparent 34%),
+    radial-gradient(circle at 32% 26%, rgb(var(--c-ouro-brasa)) 0, rgb(var(--c-ouro-claro)) 12%, rgb(var(--c-accent)) 34%, rgb(var(--c-ouro-fundo)) 63%, rgb(var(--c-ouro-sombra)) 86%, var(--cz-brasa-fim) 100%);
+}
+.cena3d__brilho {
+  position: absolute; left: 8%; top: 4%; width: 56%; height: 46%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / .78), rgb(255 255 255 / 0));
+  transform: translate(calc(var(--nx) * -12px), calc(var(--ny) * -10px));
+  opacity: calc(.25 + .6 * var(--p));
+}
+/* clarão da conclusão: só existe no DOM depois dos 100% (parado é invisível) */
+.cena3d__clarao {
+  position: absolute; inset: 0; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .85), rgb(var(--c-ouro-brasa) / .4) 40%, transparent 72%);
+}
+
+/* globo de arame: meridianos e paralelos de verdade, girando em Y */
+.cena3d__globo { --d: 158px; transform-style: preserve-3d; transform: rotateZ(-18deg) rotateX(-14deg); }
+.cena3d__eixo { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cena3d__eixo i { position: absolute; border-radius: 50%; border: 1px solid rgb(var(--cz-arame) / .62); }
+.cena3d__m { inset: 0; }
+.cena3d__m:nth-child(1) { transform: rotateY(20deg); }
+.cena3d__m:nth-child(2) { transform: rotateY(65deg); }
+.cena3d__m:nth-child(3) { transform: rotateY(110deg); }
+.cena3d__m:nth-child(4) { transform: rotateY(155deg); }
+.cena3d__eixo .cena3d__p {
+  left: 50%; top: 50%; width: var(--dp); height: var(--dp); margin: calc(var(--dp) / -2) 0 0 calc(var(--dp) / -2);
+  transform: translateY(var(--yp)) rotateX(90deg); border-color: rgb(var(--c-fita) / .6);
+}
+.cena3d__eixo .cena3d__p--1 { --dp: 158px; --yp: 0px; border-color: rgb(var(--cz-arame) / .7); }
+.cena3d__eixo .cena3d__p--2 { --dp: 118px; --yp: -52px; }
+.cena3d__eixo .cena3d__p--3 { --dp: 118px; --yp: 52px; }
+
+/* órbitas. Cadeia de cada uma (todas preserve-3d):
+     __orbita (plano inclinado, --tilt)
+       > __acorda (soma de giro só na chegada)
+         > __giro (rotateZ contínuo)
+           > __sat (no topo do trilho; desfaz o giro)
+             > __contra (desfaz o acordar)
+               > i (bolinha; desfaz --tilt com --inv e fica de frente)
+   --d, --tilt, --inv, --a0 e --s vêm do componente (geometria.ts é a fonte). */
+.cena3d__orbita { transform-style: preserve-3d; transform: var(--tilt); }
+.cena3d__o1 { --dur: var(--t-orbita-1); --sentido: normal; }
+.cena3d__o2 { --dur: var(--t-orbita-2); --sentido: reverse; }
+.cena3d__o3 { --dur: var(--t-orbita-3); --sentido: normal; }
+.cena3d__trilho {
+  position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgb(var(--c-accent));
+  box-shadow: 0 0 9px rgb(var(--c-accent) / .55), inset 0 0 9px rgb(var(--c-accent) / .3);
+}
+.cena3d__o2 .cena3d__trilho { border-color: rgb(var(--c-fita)); border-width: 1.5px; box-shadow: 0 0 9px rgb(var(--c-fita) / .5), inset 0 0 9px rgb(var(--c-fita) / .25); }
+.cena3d__o3 .cena3d__trilho { border-style: dashed; border-width: 1.5px; border-color: rgb(var(--c-ouro-claro)); box-shadow: none; }
+.cena3d__acorda { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cena3d__giro { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateZ(var(--a0)); }
+.cena3d__sat { position: absolute; left: 50%; top: 0; width: 0; height: 0; transform-style: preserve-3d; transform: rotateZ(calc(var(--a0) * -1)); }
+.cena3d__contra { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.cena3d__contra i {
+  position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; transform: var(--inv);
+  background: radial-gradient(circle at 32% 26%, var(--cz-sat-luz), rgb(var(--c-fita)) 45%, var(--cz-sat-sombra) 100%);
+  box-shadow: 0 0 10px rgb(var(--c-fita) / .8);
+}
+.cena3d__o2 .cena3d__contra i {
+  width: 20px; height: 20px; margin: -10px;
+  background: radial-gradient(circle at 32% 26%, rgb(var(--c-ouro-brasa)), rgb(var(--c-accent)) 45%, rgb(var(--c-ouro-fundo)) 100%);
+  box-shadow: 0 0 12px rgb(var(--c-ouro-claro) / .8);
+}
+.cena3d__o3 .cena3d__contra i { width: 10px; height: 10px; margin: -5px; }
+
+/* marcas de andamento (só na variante "progresso"): 60 traços que acendem */
+.cena3d__marcas { --d: 292px; transform: translateZ(-20px); overflow: visible; }
+.cena3d__marcas line { stroke: var(--cz-marca); stroke-width: 3; stroke-linecap: round; }
+.cena3d__marcas line.cena3d__acesa { stroke: rgb(var(--c-ouro-claro)); }
+
+/* onda (só no andamento): anel plano atrás do núcleo, cada um no seu plano. Só entra no DOM quando
+   uma etapa conclui ou nos 100%, toca uma vez e some. O próprio anel é o plano que cresce. */
+.cena3d__onda {
+  --d: 150px; --z: -12px; --ate: 1.45; --forca: .55;
+  border-radius: 50%; border: 2px solid rgb(var(--c-ouro-claro)); opacity: 0; transform: translateZ(var(--z));
+  box-shadow: inset 0 0 14px rgb(var(--c-ouro-claro) / .45);   /* brilho só para dentro: o de fora mostraria a caixa quadrada do plano */
+}
+.cena3d__onda--b { --z: -16px; }
+.cena3d__onda--forte { --ate: 1.9; --forca: .95; }
+.cena3d__onda--forte.cena3d__onda--b { --forca: .6; }
+
+/* ---------- o que fica POR CIMA da cena: plano, legível, fora do palco ---------- */
+.cena3d__gatilho {
+  position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px;
+  border-radius: 50%; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+  display: grid; place-items: end center; -webkit-tap-highlight-color: transparent; -webkit-user-drag: none;
+}
+.cena3d__gatilho:focus-visible { outline: 3px solid rgb(var(--c-foco)); outline-offset: 3px; border-radius: 50%; }
+.cena3d__gatilho .rv-placa { margin-bottom: 12px; transition: transform var(--t-solta) var(--curva-tecla); }
+.cena3d__gatilho:active .rv-placa { transform: translateY(var(--afunda)); transition-duration: var(--t-aperta); transition-timing-function: var(--curva); }
+
+.cena3d__fixa { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; pointer-events: none; }
+.cena3d__fixa--baixo { top: auto; bottom: 6px; transform: translateX(-50%); }
+
+.cena3d__rotulo { position: absolute; display: flex; align-items: center; gap: 6px; color: rgb(var(--c-text-muted)); pointer-events: none; }
+.cena3d__rotulo--e { left: 16px; top: 10px; }
+.cena3d__rotulo--d { right: 16px; bottom: 8px; color: rgb(var(--c-fita)); }
+.cena3d__rotulo--d::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--c-fita)); }
+
+/* ---------- MOVIMENTO: só transform e opacity; as poses paradas já estão acima ---------- */
+@keyframes cena3d-giro { from { transform: rotateZ(var(--a0)); } to { transform: rotateZ(calc(var(--a0) + 360deg)); } }
+@keyframes cena3d-contragiro { from { transform: rotateZ(calc(var(--a0) * -1)); } to { transform: rotateZ(calc(var(--a0) * -1 - 360deg)); } }
+@keyframes cena3d-eixo { to { transform: rotateY(360deg); } }
+@keyframes cena3d-instr { from { transform: translateZ(var(--z)) rotateZ(0deg); } to { transform: translateZ(var(--z)) rotateZ(360deg); } }
+@keyframes cena3d-respira { from { opacity: calc(.25 + .55 * var(--p)); } to { opacity: calc(.35 + .65 * var(--p)); } }
+/* chegada: satélites partem atrasados e alcançam o lugar (igual e oposto em __acorda e __contra) */
+@keyframes cena3d-acorda { from { transform: rotateZ(calc(var(--s) * var(--cz-acorda) * -1)); } to { transform: rotateZ(0deg); } }
+@keyframes cena3d-contra { from { transform: rotateZ(calc(var(--s) * var(--cz-acorda))); } to { transform: rotateZ(0deg); } }
+@keyframes cena3d-acende { from { opacity: 0; } }
+@keyframes cena3d-onda {
+  0% { opacity: 0; transform: translateZ(var(--z)) scale(.92); }
+  20% { opacity: var(--forca); }
+  100% { opacity: 0; transform: translateZ(var(--z)) scale(var(--ate)); }
+}
+@keyframes cena3d-clarao { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cena3d-selo { from { opacity: 0; transform: translateY(-12px) scale(1.22); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+.cena3d__giro { animation: cena3d-giro var(--dur) linear infinite var(--sentido); }
+.cena3d__sat { animation: cena3d-contragiro var(--dur) linear infinite var(--sentido); }
+.cena3d__eixo { animation: cena3d-eixo var(--t-globo) linear infinite; }
+.cena3d__instr--fundo { animation: cena3d-instr var(--t-instr-1) linear infinite; }
+.cena3d__instr--meio { animation: cena3d-instr var(--t-instr-2) linear infinite reverse; }
+.cena3d__halo { animation: cena3d-respira var(--t-halo) ease-in-out infinite alternate; }
+.cena3d__acorda { animation: cena3d-acorda var(--t-acorda) var(--curva-entra) 1; }
+.cena3d__contra { animation: cena3d-contra var(--t-acorda) var(--curva-entra) 1; }
+.cena3d__brasa, .cena3d__brilho { animation: cena3d-acende calc(var(--t-acorda) * .6) var(--curva) 1; transition: opacity var(--t-base) linear; }
+.cena3d__onda { animation: cena3d-onda var(--t-pulso) var(--curva) 1; }
+.cena3d__onda--forte { animation-duration: var(--t-onda); }
+.cena3d__onda--forte.cena3d__onda--b { animation-delay: var(--t-rapido); }
+.cena3d__clarao { animation: cena3d-clarao var(--t-onda) var(--curva) 1; }
+.cena3d__selo { display: block; animation: cena3d-selo var(--t-pulso) var(--curva-mola) var(--t-rapido) 1 backwards; }
+
+/* PAUSA: fora da vista, app em segundo plano ou a pedido da tela. Congela tudo onde está. */
+.cena3d--pausada .cena3d__palco *, .cena3d--pausada .cena3d__selo { animation-play-state: paused; }
+
+/* MODO LEVE (a conversão está rasterizando páginas): ficam só as três órbitas, que são transform puro.
+   Saem o globo girando (7 planos), os instrumentos, a respiração, o chão com máscara, os brilhos
+   borrados e as transições; sem paralaxe, sem onda e sem mudança de velocidade (isso é do componente). */
+.cena3d--leve .cena3d__eixo, .cena3d--leve .cena3d__instr, .cena3d--leve .cena3d__halo,
+.cena3d--leve .cena3d__acorda, .cena3d--leve .cena3d__contra { animation: none; }
+.cena3d--leve .cena3d__eixo { transform: rotateY(24deg); }
+.cena3d--leve .cena3d__chao { display: none; }
+.cena3d--leve .cena3d__trilho, .cena3d--leve .cena3d__contra i { box-shadow: none; }
+.cena3d--leve .cena3d__brasa, .cena3d--leve .cena3d__brilho { animation: none; transition: none; }
+
+/* REDUZIR ANIMAÇÕES: pose parada, completa e desenhada de propósito. A classe vem do componente
+   (sistema OU interruptor do app); a regra de mídia cobre o primeiro quadro. O andamento continua
+   informando pelo número, pelas marcas e pelo brilho do núcleo. */
+.cena3d--parada .cena3d__palco *, .cena3d--parada .cena3d__selo { animation: none; transition: none; }
+.cena3d--parada .cena3d__eixo { transform: rotateY(24deg); }
+.cena3d--parada .cena3d__gatilho .rv-placa { transition: none; }
+/* No PC (html[data-plataforma="pc"]) a preferência do Windows não para a cena: vale só o interruptor do app (decisão do Ale). */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-plataforma="pc"]) .cena3d .cena3d__palco *, html:not([data-plataforma="pc"]) .cena3d .cena3d__selo { animation: none; transition: none; }
+  html:not([data-plataforma="pc"]) .cena3d .cena3d__eixo { transform: rotateY(24deg); }
+}

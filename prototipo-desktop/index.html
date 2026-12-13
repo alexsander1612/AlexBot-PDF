@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR" data-reduzir-animacoes="0">
+<head>
+  <meta charset="utf-8">
+  <!-- Protótipo offline: nada de rede. Só arquivos locais desta pasta. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF PC</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/cena.css">
+  <link rel="stylesheet" href="css/alexbot.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/cena.js" defer></script>
+  <script src="js/alexbot.js" defer></script>
+</head>
+<body>
+
+<!-- Ícones desenhados à mão (SVG, traço). Sem biblioteca. -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arquivos" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ferramentas" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.9 5.2L11 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1 0-1.9z M4 4l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-config" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v10H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-miniaturas" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 4v16" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-voz" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-lupa-papel" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-soltar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-comentar" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-apres" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M9 12.5h.01M15 12.5h.01M9.5 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-assinar" viewBox="0 0 24 24"><path d="M3 17c3-6 4-8 6-6s-2 8 1 5 3-7 5-5-1 6 2 3M3 21h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+
+<div class="app">
+
+  <nav class="trilho" aria-label="Principal">
+    <div class="marca" aria-hidden="true"><span class="medalha"></span><span class="marca-texto">PDF PC</span></div>
+    <a class="item" href="#/inicio" data-rota="inicio" title="Início (Alt+1)"><svg class="ic" aria-hidden="true"><use href="#i-inicio"/></svg><span class="rotulo">Início</span></a>
+    <a class="item" href="#/documentos" data-rota="documentos" title="Documentos (Alt+2)"><svg class="ic" aria-hidden="true"><use href="#i-arquivos"/></svg><span class="rotulo">Documentos</span></a>
+    <a class="item" href="#/favoritos" data-rota="favoritos" title="Favoritos (Alt+3)"><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg><span class="rotulo">Favoritos</span></a>
+    <a class="item" href="#/ferramentas" data-rota="ferramentas" title="Ferramentas (Alt+4)"><svg class="ic" aria-hidden="true"><use href="#i-ferramentas"/></svg><span class="rotulo">Ferramentas</span></a>
+    <div class="espaco"></div>
+    <button class="item" type="button" id="entrada-apres" aria-label="AlexBot: mostrar a explicação desta tela" title="AlexBot"><svg class="ic" aria-hidden="true"><use href="#i-apres"/></svg><span class="rotulo">AlexBot</span></button>
+    <a class="item" href="#/config" data-rota="config" title="Configurações (Ctrl+,)"><svg class="ic" aria-hidden="true"><use href="#i-config"/></svg><span class="rotulo">Configurações</span></a>
+  </nav>
+
+  <main id="principal" class="principal" tabindex="-1">
+
+    <!-- ============ INÍCIO ============ -->
+    <section class="tela" data-tela="inicio" aria-labelledby="t-inicio" hidden>
+      <header class="cabeca">
+        <h1 id="t-inicio">Início</h1>
+        <p class="legenda">Tudo fica neste PC. Nada é enviado pela rede.</p>
+      </header>
+      <!-- Orbe (cena 3D, js/cena.js) centrado na caixa; o botão Converter é o gatilho do centro -->
+      <div class="cena-caixa" id="orbe-inicio">
+        <a class="cena3d__gatilho" href="#/ferramenta/imagens" aria-label="Converter: escolher o formato">
+          <span class="cena3d__placa"><b>Converter</b><small>tudo neste PC</small></span>
+        </a>
+        <span class="cena3d__rotulo cena3d__rotulo--e">Sem internet</span>
+        <span class="cena3d__rotulo cena3d__rotulo--d">Pronto</span>
+      </div>
+      <div class="grade-2">
+        <article class="cartao continuar">
+          <h2 class="subtitulo">Continuar lendo</h2>
+          <p class="nome-doc">contrato-exemplo.pdf</p>
+          <p class="legenda">Página 3 de 12 · 25% lido</p>
+          <div class="barra-progresso" role="progressbar" aria-label="Quanto já foi lido de contrato-exemplo.pdf" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span data-valor="25"></span></div>
+          <div class="acoes">
+            <a class="botao ouro" href="#/ver">Continuar</a>
+          </div>
+        </article>
+        <article class="cartao soltar" data-soltar-zona tabindex="0" aria-label="Área para soltar PDF. Use Ctrl+O para abrir pelo teclado.">
+          <svg class="ic-grande" aria-hidden="true"><use href="#i-soltar"/></svg>
+          <h2 class="subtitulo">Arraste um PDF para cá</h2>
+          <p class="legenda">Ou pressione <kbd>Ctrl</kbd>+<kbd>O</kbd> para abrir.</p>
+          <button class="botao" type="button" data-acao="abrir">Abrir PDF</button>
+        </article>
+      </div>
+      <h2 class="subtitulo">Recentes</h2>
+      <ul class="lista-cartoes">
+        <li><a class="mini-cartao" href="#/ver"><span class="nome-doc">manual-exemplo.pdf</span><span class="legenda">48 págs · 09/12 18h20</span></a></li>
+        <li><a class="mini-cartao" href="#/ver"><span class="nome-doc">relatorio-trimestre.pdf</span><span class="legenda">7 págs · 08/12 10h02</span></a></li>
+        <li><a class="mini-cartao" href="#/ver"><span class="nome-doc">digitalizado-001.pdf</span><span class="legenda">3 págs · 05/12 16h47</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ============ DOCUMENTOS (lista densa) ============ -->
+    <section class="tela" data-tela="documentos" aria-labelledby="t-docs" hidden>
+      <header class="cabeca linha">
+        <h1 id="t-docs">Documentos</h1>
+        <div class="barra-ferr" role="toolbar" aria-label="Ações da lista">
+          <button class="botao ouro pequeno" type="button" data-acao="abrir" title="Abrir PDF (Ctrl+O)"><svg class="ic" aria-hidden="true"><use href="#i-abrir"/></svg>Abrir PDF <kbd>Ctrl+O</kbd></button>
+          <label class="campo-busca">
+            <span class="sr">Buscar nos documentos</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-buscar"/></svg>
+            <input id="busca" type="search" placeholder="Buscar (Ctrl+F)" data-busca>
+          </label>
+          <label class="seletor">Ordenar
+            <select id="ordenar">
+              <option>Mais recentes</option>
+              <option>Nome (A a Z)</option>
+              <option>Tamanho</option>
+            </select>
+          </label>
+          <div class="filtros" role="group" aria-label="Filtrar">
+            <button class="chip" type="button" aria-pressed="true">Todos</button>
+            <button class="chip" type="button" aria-pressed="false">Protegidos</button>
+            <button class="chip" type="button" aria-pressed="false">Sem texto</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="tabela-wrap" data-menu-contexto>
+        <table class="tabela">
+          <caption class="sr">Documentos neste PC (dados fictícios). Use as setas para escolher, Enter para abrir e a tecla do menu para o menu de contexto.</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-estrela"><span class="sr">Favorito</span></th>
+              <th scope="col">Nome</th>
+              <th scope="col" class="num">Páginas</th>
+              <th scope="col" class="num">Tamanho</th>
+              <th scope="col">Modificado</th>
+            </tr>
+          </thead>
+          <tbody id="linhas-docs">
+            <tr tabindex="0" data-doc="contrato-exemplo.pdf" data-pags="12" data-tam="1,4 MB" data-mod="10/12 14h05"><td><button class="estrela" type="button" aria-label="Favoritar contrato-exemplo.pdf" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg></button></td><td>contrato-exemplo.pdf</td><td class="num">12</td><td class="num">1,4 MB</td><td>10/12 14h05</td></tr>
+            <tr tabindex="0" data-doc="manual-exemplo.pdf" data-pags="48" data-tam="3,9 MB" data-mod="09/12 18h20"><td><button class="estrela" type="button" aria-label="Favoritar manual-exemplo.pdf" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg></button></td><td>manual-exemplo.pdf</td><td class="num">48</td><td class="num">3,9 MB</td><td>09/12 18h20</td></tr>
+            <tr tabindex="0" data-doc="relatorio-trimestre.pdf" data-pags="7" data-tam="820 KB" data-mod="08/12 10h02"><td><button class="estrela" type="button" aria-label="Favoritar relatorio-trimestre.pdf" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg></button></td><td>relatorio-trimestre.pdf</td><td class="num">7</td><td class="num">820 KB</td><td>08/12 10h02</td></tr>
+            <tr tabindex="0" data-doc="digitalizado-001.pdf" data-pags="3" data-tam="2,2 MB" data-mod="05/12 16h47"><td><button class="estrela" type="button" aria-label="Favoritar digitalizado-001.pdf" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg></button></td><td>digitalizado-001.pdf <span class="etiqueta">sem texto</span></td><td class="num">3</td><td class="num">2,2 MB</td><td>05/12 16h47</td></tr>
+            <tr tabindex="0" data-doc="protegido-exemplo.pdf" data-pags="5" data-tam="310 KB" data-mod="02/12 09h30"><td><button class="estrela" type="button" aria-label="Favoritar protegido-exemplo.pdf" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg></button></td><td><svg class="ic peq" aria-hidden="true"><use href="#i-cadeado"/></svg> protegido-exemplo.pdf</td><td class="num">5</td><td class="num">310 KB</td><td>02/12 09h30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legenda">5 documentos (dados fictícios). Lista e colunas são do protótipo, não leem arquivo real.</p>
+
+      <!-- Menu de contexto (fictício) -->
+      <div class="menu-ctx" role="menu" aria-label="Ações do documento" hidden>
+        <button role="menuitem" type="button" data-ctx="abrir">Abrir <kbd>Enter</kbd></button>
+        <button role="menuitem" type="button" data-ctx="favoritar">Favoritar</button>
+        <button role="menuitem" type="button" data-ctx="mostrar" disabled aria-disabled="true" title="Não disponível no protótipo">Mostrar no Explorador</button>
+        <hr>
+        <button role="menuitem" type="button" data-ctx="remover">Remover da lista</button>
+      </div>
+    </section>
+
+    <!-- ============ FAVORITOS ============ -->
+    <section class="tela" data-tela="favoritos" aria-labelledby="t-fav" hidden>
+      <header class="cabeca">
+        <h1 id="t-fav">Favoritos</h1>
+        <p class="legenda">Só os documentos marcados com a estrela.</p>
+      </header>
+      <ul class="lista-simples">
+        <li><a href="#/ver">contrato-exemplo.pdf</a> <span class="legenda">12 págs · 1,4 MB</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ VISUALIZADOR ============ -->
+    <section class="tela tela-ver" data-tela="ver" aria-labelledby="t-ver" hidden>
+      <h1 id="t-ver" class="sr">Visualizador</h1>
+
+      <div class="abas" role="tablist" aria-label="Documentos abertos">
+        <button class="aba" role="tab" type="button" aria-selected="true" aria-controls="mesa" id="aba-1" aria-label="contrato-exemplo.pdf">contrato-exemplo.pdf <span class="fechar" aria-hidden="true"><svg class="ic peq" aria-hidden="true"><use href="#i-fechar"/></svg></span></button>
+        <button class="aba" role="tab" type="button" aria-selected="false" aria-controls="mesa" id="aba-2" tabindex="-1" aria-label="manual-exemplo.pdf">manual-exemplo.pdf <span class="fechar" aria-hidden="true"><svg class="ic peq" aria-hidden="true"><use href="#i-fechar"/></svg></span></button>
+        <button class="aba-nova" type="button" aria-label="Abrir outro PDF (Ctrl+O)" title="Abrir outro PDF (Ctrl+O)" data-acao="abrir">+</button>
+      </div>
+
+      <div class="barra-ver" role="toolbar" aria-label="Ferramentas do visualizador">
+        <button class="botao pequeno" type="button" data-acao="abrir" aria-label="Abrir PDF" title="Abrir PDF (Ctrl+O)"><svg class="ic" aria-hidden="true"><use href="#i-abrir"/></svg></button>
+        <button class="botao pequeno" type="button" aria-label="Buscar no documento" title="Buscar (Ctrl+F)" data-acao="buscar"><svg class="ic" aria-hidden="true"><use href="#i-buscar"/></svg></button>
+        <span class="separador" aria-hidden="true"></span>
+        <button class="botao pequeno" type="button" data-zoom="-1" aria-label="Diminuir zoom" title="Diminuir zoom (Ctrl+-)"><svg class="ic" aria-hidden="true"><use href="#i-menos"/></svg></button>
+        <output class="valor-zoom" id="valor-zoom" aria-live="polite">100%</output>
+        <button class="botao pequeno" type="button" data-zoom="1" aria-label="Aumentar zoom" title="Aumentar zoom (Ctrl++)"><svg class="ic" aria-hidden="true"><use href="#i-mais"/></svg></button>
+        <button class="botao pequeno" type="button" data-zoom="0" aria-label="Ajustar à largura" title="Ajustar à largura (Ctrl+0)">Largura</button>
+        <span class="separador" aria-hidden="true"></span>
+        <button class="botao pequeno" type="button" data-pagina="-1" aria-label="Página anterior" title="Página anterior (PgUp)"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></button>
+        <label class="pagina-atual"><span class="sr">Página atual</span><input id="pag-atual" type="number" min="1" max="12" value="3" inputmode="numeric"> <span aria-hidden="true">de <span id="pag-total">12</span></span></label>
+        <button class="botao pequeno" type="button" data-pagina="1" aria-label="Próxima página" title="Próxima página (PgDn)"><svg class="ic girar" aria-hidden="true"><use href="#i-seta"/></svg></button>
+        <span class="espaco"></span>
+        <div class="modos" role="group" aria-label="Modo">
+          <button class="chip" type="button" aria-pressed="true">Ler</button>
+          <button class="chip" type="button" aria-pressed="false"><svg class="ic peq" aria-hidden="true"><use href="#i-comentar"/></svg> Comentar</button>
+          <button class="chip" type="button" aria-pressed="false"><svg class="ic peq" aria-hidden="true"><use href="#i-assinar"/></svg> Preencher e assinar</button>
+        </div>
+        <button class="botao pequeno" type="button" aria-label="Ouvir o texto (leitura em voz alta)" title="Ouvir o texto" data-acao="voz"><svg class="ic" aria-hidden="true"><use href="#i-voz"/></svg></button>
+        <button class="botao pequeno" type="button" data-painel-alternar aria-expanded="true" aria-controls="painel-dir" aria-label="Mostrar ou esconder painel de propriedades" title="Painel (Ctrl+Shift+P)"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg></button>
+      </div>
+
+      <div class="corpo-ver" id="corpo-ver">
+        <aside class="miniaturas" id="miniaturas" aria-label="Miniaturas das páginas">
+          <ol class="lista-min" id="lista-min"></ol>
+        </aside>
+        <div class="separador-arrastavel" role="separator" aria-orientation="vertical" aria-label="Largura das miniaturas (setas para ajustar)" aria-valuemin="160" aria-valuemax="420" aria-valuenow="240" tabindex="0" id="divisor"></div>
+        <div class="mesa" id="mesa" role="region" aria-label="Página do documento">
+          <article class="pagina" id="pagina" aria-label="Página 3, texto de exemplo">
+            <div class="pagina-cab"></div>
+            <p class="linha-fake l1"></p><p class="linha-fake l2"></p><p class="linha-fake l3 curta"></p>
+            <p class="titulo-fake">Texto de exemplo</p>
+            <p class="linha-fake l1"></p><p class="linha-fake l2"></p><p class="linha-fake l1"></p><p class="linha-fake l3"></p><p class="linha-fake l2"></p>
+            <p class="linha-fake l1"></p><p class="linha-fake l3 curta"></p>
+          </article>
+        </div>
+        <aside class="painel-dir" id="painel-dir" aria-label="Propriedades e anotações">
+          <h2 class="subtitulo">Propriedades</h2>
+          <dl class="props">
+            <dt>Título</dt><dd>contrato-exemplo</dd>
+            <dt>Páginas</dt><dd>12</dd>
+            <dt>Tamanho</dt><dd>1,4 MB</dd>
+            <dt>Texto pesquisável</dt><dd>Sim</dd>
+          </dl>
+          <h2 class="subtitulo">Anotações</h2>
+          <p class="legenda">Nenhuma anotação nesta página.</p>
+        </aside>
+      </div>
+
+      <footer class="barra-status">
+        <span>contrato-exemplo.pdf</span>
+        <span>pág. <span id="pag-status">3</span> de 12</span>
+        <span>Salvo neste PC</span>
+      </footer>
+    </section>
+
+    <!-- ============ FERRAMENTAS ============ -->
+    <section class="tela" data-tela="ferramentas" aria-labelledby="t-ferr" hidden>
+      <header class="cabeca">
+        <h1 id="t-ferr">Ferramentas</h1>
+        <p class="legenda">Escolha uma ferramenta. Tudo roda neste PC.</p>
+      </header>
+      <div class="grupos">
+        <section aria-labelledby="g-org"><h2 id="g-org" class="subtitulo">Organização de página</h2>
+          <div class="cards-ferr">
+            <a class="card-ferr" href="#/ferramenta/organizar"><span class="card-tit">Organizar páginas</span><span class="legenda">Gira, apaga, move e extrai páginas do PDF</span></a>
+            <a class="card-ferr" href="#/ferramenta/dividir"><span class="card-tit">Dividir PDF</span><span class="legenda">Separa um arquivo em partes</span></a>
+          </div></section>
+        <section aria-labelledby="g-jun"><h2 id="g-jun" class="subtitulo">Juntar</h2>
+          <div class="cards-ferr">
+            <a class="card-ferr" href="#/ferramenta/juntar"><span class="card-tit">Juntar PDFs</span><span class="legenda">Une vários arquivos em um só</span></a>
+          </div></section>
+        <section aria-labelledby="g-com"><h2 id="g-com" class="subtitulo">Tamanho e segurança</h2>
+          <div class="cards-ferr">
+            <a class="card-ferr" href="#/ferramenta/comprimir"><span class="card-tit">Comprimir PDF</span><span class="legenda">Deixa o arquivo menor</span></a>
+            <a class="card-ferr" href="#/ferramenta/proteger"><span class="card-tit">Proteger com senha</span><span class="legenda">Criptografa o PDF com AES-256</span></a>
+          </div></section>
+        <section aria-labelledby="g-conv"><h2 id="g-conv" class="subtitulo">Converter</h2>
+          <div class="cards-ferr">
+            <a class="card-ferr" href="#/ferramenta/imagens"><span class="card-tit">Imagens para PDF</span><span class="legenda">Monta um PDF com imagens do seu PC</span></a>
+          </div></section>
+      </div>
+    </section>
+
+    <!-- ============ FERRAMENTA INDIVIDUAL (modelo) ============ -->
+    <section class="tela" data-tela="ferramenta" aria-labelledby="t-tool" hidden>
+      <nav class="migalhas" aria-label="Caminho"><a href="#/ferramentas">Ferramentas</a> <svg class="ic peq" aria-hidden="true"><use href="#i-seta"/></svg> <span id="tool-nome-mig"></span></nav>
+      <header class="cabeca">
+        <h1 id="t-tool">Ferramenta</h1>
+        <p class="legenda" id="tool-desc"></p>
+      </header>
+      <div class="grade-2">
+        <article class="cartao soltar" data-soltar-zona tabindex="0" aria-label="Área para soltar os arquivos">
+          <h2 class="subtitulo">1. Escolha os arquivos</h2>
+          <ul class="lista-simples">
+            <li><label><input type="checkbox" checked> contrato-exemplo.pdf</label></li>
+            <li><label><input type="checkbox"> manual-exemplo.pdf</label></li>
+          </ul>
+          <button class="botao" type="button" data-acao="abrir">Adicionar arquivos</button>
+        </article>
+        <article class="cartao">
+          <h2 class="subtitulo">2. Opções e andamento</h2>
+          <p class="legenda">Exemplo visual. Nenhum arquivo é alterado pelo protótipo.</p>
+          <div class="barra-progresso" role="progressbar" aria-label="Andamento da ferramenta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-valor="0"></span></div>
+          <div class="acoes">
+            <button class="botao ouro" type="button" data-acao="comecar">Começar</button>
+            <button class="botao" type="button" disabled aria-disabled="true">Cancelar</button>
+          </div>
+          <p class="resultado" role="status">Pronto quando você começar.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ BOAS-VINDAS (rota #/boas-vindas) ============
+         Texto do app (src/ui/apresentador/boasvindas.ts), com os itens específicos do Android adaptados ao PC (marcados no levantamento). -->
+    <section class="tela" data-tela="boasvindas" aria-labelledby="t-bv" hidden>
+      <header class="cabeca">
+        <h1 id="t-bv">Boas-vindas</h1>
+      </header>
+      <div class="cartao bv-fala" role="group" aria-label="Fala do AlexBot">
+        <span class="balao-rot" aria-hidden="true">AlexBot</span>
+        <p class="bv-texto">Oi! Eu sou o AlexBot. Antes de começar, vou explicar em poucos minutos como manter seus documentos seguros.</p>
+      </div>
+
+      <section class="bv-bloco" id="bv-cuidados" aria-labelledby="bv-h-cuidados">
+        <h2 id="bv-h-cuidados" class="subtitulo">O cuidado com seus documentos</h2>
+        <ul class="lista-bv">
+          <li class="cartao"><span class="nome-doc">Sites de conversão guardam cópias</span><span class="bv-texto">Ao enviar um contrato, um exame ou um documento pessoal para um site de “converter PDF grátis”, você entrega uma cópia a um servidor que não é seu. Você não sabe por quanto tempo ela fica guardada, quem pode vê-la nem se será usada para outros fins.</span></li>
+          <li class="cartao"><span class="nome-doc">O que nunca deve ir para a internet</span><span class="bv-texto">RG, CPF, CNH, comprovantes, extratos, laudos, contratos, declarações e qualquer papel com dados seus ou de outras pessoas. Um vazamento não tem volta: apagar depois não desfaz a cópia.</span></li>
+          <li class="cartao"><span class="nome-doc">Redes abertas e links estranhos</span><span class="bv-texto">Evite enviar documentos por Wi-Fi público e desconfie de mensagens que pedem um arquivo ou levam a um “site para converter”. Golpistas usam esses pedidos para coletar dados.</span></li>
+          <li class="cartao"><span class="nome-doc">Compartilhe só o necessário</span><span class="bv-texto">Quando precisar mandar um documento, envie apenas para quem precisa, proteja com senha e combine a senha por outro canal.</span></li>
+        </ul>
+      </section>
+
+      <section class="bv-bloco" id="bv-garantias" aria-labelledby="bv-h-garantias">
+        <h2 id="bv-h-garantias" class="subtitulo">Por que este app é mais seguro</h2>
+        <ul class="lista-bv">
+          <li class="cartao"><span class="nome-doc">Feito para funcionar sem internet</span><span class="bv-texto">Este programa foi feito para trabalhar sem rede: ele não precisa de internet para nada. A equipe ainda vai conferir isso no código e com um teste de rede antes de dizer que ele não se conecta a nada.</span></li>
+          <li class="cartao"><span class="nome-doc">Tudo acontece no seu PC</span><span class="bv-texto">Abrir, juntar, dividir, comprimir, proteger e converter imagens são feitos aqui dentro. Seus arquivos não passam por servidor nenhum.</span></li>
+          <li class="cartao"><span class="nome-doc">Sem conta, sem anúncios, sem rastreamento</span><span class="bv-texto">Você não cria cadastro nem informa e-mail. Não há propaganda nem coleta de uso, porque não existe para onde enviar.</span></li>
+          <li class="cartao"><span class="nome-doc">Sem cópia na nuvem</span><span class="bv-texto">O programa não envia cópias dos seus arquivos para a nuvem. Eles ficam nas pastas do seu PC.</span></li>
+          <li class="cartao"><span class="nome-doc">Lê só o que você escolhe</span><span class="bv-texto">O programa lê os PDFs que você escolhe ou arrasta para a janela, e grava os arquivos que você manda salvar.</span></li>
+          <li class="cartao"><span class="nome-doc">Proteção com senha de verdade</span><span class="bv-texto">A ferramenta “Proteger com senha” criptografa o PDF com AES-256. A senha não é guardada nem enviada a lugar algum.</span></li>
+          <li class="cartao"><span class="nome-doc">Código aberto e transparente</span><span class="bv-texto">As bibliotecas usadas são de código aberto e estão listadas em Configurações, em Sobre.</span></li>
+        </ul>
+      </section>
+
+      <section class="bv-bloco" id="bv-seus" aria-labelledby="bv-h-seus">
+        <h2 id="bv-h-seus" class="subtitulo">O que continua com você</h2>
+        <ul class="lista-bv">
+          <li class="cartao"><span class="nome-doc">Ao compartilhar, o outro app assume</span><span class="bv-texto">Se você enviar um arquivo por WhatsApp, e-mail ou nuvem, esse aplicativo o transmite pela internet. A partir daí, a proteção deste app não alcança. Compartilhe com consciência.</span></li>
+          <li class="cartao"><span class="nome-doc">Os arquivos gerados ficam no seu PC</span><span class="bv-texto">Ficam nas pastas que você escolher. Apague os que não precisar mais e use senha para entrar no Windows.</span></li>
+          <li class="cartao"><span class="nome-doc">Instale só de fonte confiável</span><span class="bv-texto">Instale este aplicativo apenas do arquivo que veio de quem o criou e confira o código de verificação (SHA-256) informado.</span></li>
+        </ul>
+      </section>
+
+      <div class="cartao bv-nao">
+        <label class="linha-cfg"><span>Não mostrar ao abrir o aplicativo</span><input id="bv-ocultar" type="checkbox" role="switch"></label>
+        <p class="legenda">No protótipo nada é gravado, e a tela não abre sozinha ao iniciar.</p>
+      </div>
+      <div class="acoes">
+        <a class="botao ouro" href="#/inicio">Entendi, começar</a>
+      </div>
+    </section>
+
+    <!-- ============ CONFIGURAÇÕES ============ -->
+    <section class="tela" data-tela="config" aria-labelledby="t-cfg" hidden>
+      <header class="cabeca">
+        <h1 id="t-cfg">Configurações</h1>
+      </header>
+      <div class="cfg">
+        <section class="cartao" aria-labelledby="c-apar">
+          <h2 id="c-apar" class="subtitulo">Aparência</h2>
+          <div class="linha-cfg">
+            <span id="l-tema">Tema</span>
+            <div role="radiogroup" aria-labelledby="l-tema" class="radios">
+              <label><input type="radio" name="tema" checked> Escuro</label>
+              <label class="desab"><input type="radio" name="tema" disabled> Claro (em decisão)</label>
+            </div>
+          </div>
+          <div class="linha-cfg">
+            <label for="escala">Tamanho do texto</label>
+            <select id="escala" data-escala>
+              <option value="1">100%</option>
+              <option value="1.25">125%</option>
+              <option value="1.5">150%</option>
+            </select>
+          </div>
+          <div class="linha-cfg">
+            <label for="reduz"><span>Reduzir movimento</span><span class="legenda">Segue o sistema e pode ser ligado aqui</span></label>
+            <input id="reduz" type="checkbox" role="switch" data-reduz>
+          </div>
+        </section>
+        <section class="cartao" aria-labelledby="c-atal">
+          <h2 id="c-atal" class="subtitulo">Atalhos de teclado</h2>
+          <table class="tabela tabela-atal">
+            <thead><tr><th scope="col">Ação</th><th scope="col">Atalho</th></tr></thead>
+            <tbody>
+              <tr><td>Abrir PDF</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td></tr>
+              <tr><td>Buscar no documento</td><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td></tr>
+              <tr><td>Fechar aba</td><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td></tr>
+              <tr><td>Próxima aba</td><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd></td></tr>
+              <tr><td>Página anterior / próxima</td><td><kbd>PgUp</kbd> / <kbd>PgDn</kbd></td></tr>
+              <tr><td>Zoom mais / menos / largura</td><td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd></td></tr>
+              <tr><td>Fechar caixa ou menu</td><td><kbd>Esc</kbd></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="cartao" aria-labelledby="c-sobre">
+          <h2 id="c-sobre" class="subtitulo">Sobre</h2>
+          <p>PDF PC · código aberto (licença MIT). Sem rede, sem telemetria.</p>
+          <p class="legenda">Lista de licenças de cada dependência: a ser entregue pelo Dante.</p>
+          <p><a class="botao" href="#/boas-vindas">Rever as boas-vindas</a></p>
+        </section>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="soltar-global" id="soltar-global" hidden aria-hidden="true">
+  <div class="soltar-caixa"><svg class="ic-grande" aria-hidden="true"><use href="#i-soltar"/></svg><p>Solte o PDF aqui</p></div>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>

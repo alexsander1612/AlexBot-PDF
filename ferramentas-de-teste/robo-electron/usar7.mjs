@@ -1,0 +1,15 @@
+import { abrir } from './cdp.mjs';
+import { fileURLToPath } from 'node:url'; import { mkdirSync } from 'node:fs';
+const sp = fileURLToPath(new URL('./saidas', import.meta.url)); mkdirSync(sp, { recursive: true });
+const app = await abrir(undefined);
+const esp = ms => new Promise(r => setTimeout(r, ms));
+await esp(4000);
+await app.foto(`${sp}/v1-boasvindas.png`);
+console.log('boas:', (await app.js('document.body.innerText')).slice(0,300).replace(/\n+/g,' | '));
+await app.js(`[...document.querySelectorAll('button')].find(b=>/Entendi/.test(b.innerText))?.click()`); await esp(2500);
+await app.foto(`${sp}/v2-inicio.png`);
+console.log('inicio:', (await app.js('document.body.innerText')).slice(0,500).replace(/\n+/g,' | '));
+console.log('modoPC:', await app.js('document.documentElement.className + " | " + innerWidth + "x" + innerHeight'));
+await app.js(`[...document.querySelectorAll('button,a')].find(b=>/Configura/.test((b.innerText||'')+(b.getAttribute('aria-label')||'')))?.click()`); await esp(1800);
+await app.foto(`${sp}/v3-config.png`);
+app.fechar();

@@ -1,0 +1,15 @@
+{
+  "appId": "br.com.almcyber.pdf",
+  "appName": "PDF",
+  "webDir": "dist",
+  "loggingBehavior": "none",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "cordova": {
+    "accessOrigins": []
+  }
+}

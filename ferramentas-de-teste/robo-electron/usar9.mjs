@@ -1,0 +1,17 @@
+import { abrir } from './cdp.mjs';
+import { fileURLToPath } from 'node:url'; import { mkdirSync } from 'node:fs';
+const sp = fileURLToPath(new URL('./saidas', import.meta.url)); mkdirSync(sp, { recursive: true });
+const formato = process.argv[2] || 'XLSX';
+const app = await abrir(undefined);
+const esp = ms => new Promise(r => setTimeout(r, ms));
+await esp(3500);
+const clicar = (re) => app.js(`[...document.querySelectorAll('button')].find(b=>/${re}/.test(b.innerText))?.click()`);
+await clicar('Entendi'); await esp(1800);
+await clicar('PDF em outro formato'); await esp(1800);
+await clicar('Escolher do PC'); await esp(4500);
+console.log('texto1:', (await app.js('document.body.innerText')).slice(0, 400).replace(/\n+/g, ' | '));
+await app.js(`[...document.querySelectorAll('button')].find(b=>b.innerText.trim().startsWith('${formato}'))?.click()`);
+await esp(9000);
+console.log('texto2:', (await app.js('document.body.innerText')).slice(0, 700).replace(/\n+/g, ' | '));
+await app.foto(sp + '/v4-resultado.png');
+app.fechar();

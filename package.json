@@ -1,0 +1,14 @@
+{
+  "name": "pdf-pc",
+  "private": true,
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "Leitor e editor de PDF para computador (versão do app Android PDF)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

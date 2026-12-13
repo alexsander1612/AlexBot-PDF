@@ -1,0 +1,2 @@
+Arquivo de teste A
+Segunda linha com acentos: ação, coração.

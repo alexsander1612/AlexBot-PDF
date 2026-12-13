@@ -1,0 +1,45 @@
+/* ALEXBOT (apresentador) do protótipo. Padrão do app: personagem de 92 px no canto, balão com fechar de 48 px.
+   Na tela Início ele fica maior (240 px), ao lado do orbe. Só CSS; o desenho é feito em js/alexbot.js. */
+
+.apresentador { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.apresentador--canto { position: fixed; right: 20px; bottom: 20px; z-index: 20; }
+.apresentador--grande { align-items: flex-start; position: relative; }
+body.apres-oculto .apresentador--canto { display: none; }
+
+.personagem { display: block; min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none;
+  border-radius: var(--r-md); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.personagem:focus-visible { outline: 3px solid rgb(var(--c-foco)); outline-offset: 3px; }
+.personagem canvas { display: block; height: auto; user-select: none; }
+.apresentador--canto canvas { width: 92px; }
+.apresentador--grande canvas { width: 240px; }
+.apresentador.sem-imagem canvas { display: none; }
+.sem-imagem-aviso { display: none; max-width: 200px; font-size: 14px; color: rgb(var(--c-text-muted)); }
+.apresentador.sem-imagem .sem-imagem-aviso { display: block; }
+
+/* balão: fundo de superfície, borda, sombra de cartão e cauda para o personagem */
+.balao { position: relative; width: min(260px, calc(100vw - 140px)); padding: 8px 48px 10px 12px;
+  background: rgb(var(--c-surface-2)); border: 1px solid rgb(var(--c-border)); border-radius: 14px; border-bottom-right-radius: 4px;
+  box-shadow: var(--sh-card); color: rgb(var(--c-text)); font-size: 14px; line-height: 1.4; }
+.apresentador--grande .balao { width: min(300px, 100%); }
+.balao-rot { display: block; padding-bottom: 2px; font-family: var(--f-hud); font-size: 14px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--c-ouro-claro)); }
+.balao-texto { min-height: 2.6em; white-space: pre-wrap; overflow-wrap: break-word; }
+.balao-fechar { position: absolute; top: 0; right: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+  background: none; border: 0; border-radius: var(--r-md); color: rgb(var(--c-text-muted)); cursor: pointer; }
+.balao-fechar:hover { color: rgb(var(--c-text)); background: rgb(var(--c-surface-3)); }
+.balao-fechar:focus-visible { outline: 3px solid rgb(var(--c-foco)); outline-offset: -4px; }
+.balao-seta { position: absolute; right: -7px; bottom: 12px; width: 12px; height: 12px; transform: rotate(45deg);
+  background: rgb(var(--c-surface-2)); border-right: 1px solid rgb(var(--c-border)); border-bottom: 1px solid rgb(var(--c-border)); }
+/* caixa do personagem: o X de esconder fica no canto de cima, à direita (48 px de toque) */
+.personagem-caixa { position: relative; margin-top: 44px; } /* faixa livre acima da cabeça, só para o X */
+.apres-x { position: absolute; top: -44px; right: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+  background: rgb(var(--c-surface-2)); border: 1px solid rgb(var(--c-border-input)); border-radius: 50%; color: rgb(var(--c-text));
+  cursor: pointer; box-shadow: var(--sh-card); }
+.apres-x:hover { background: rgb(var(--c-surface-3)); }
+.apres-x:focus-visible { outline: 3px solid rgb(var(--c-foco)); outline-offset: 3px; }
+.apres-x .ic { width: 14px; height: 14px; }
+/* entrada na barra lateral (botão com o mesmo visual do item do trilho) */
+button.item { width: 100%; background: none; border: 0; font: inherit; cursor: pointer; text-align: left; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.opcoes .botao { min-height: 32px; padding: 0 10px; font-size: 14px; }
+.opcoes .botao:first-child { background: var(--g-face-ouro); color: rgb(var(--c-on-accent)); border-color: rgb(var(--c-ouro-queimado)); }

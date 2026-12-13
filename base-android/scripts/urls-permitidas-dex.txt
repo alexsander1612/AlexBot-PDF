@@ -1,0 +1,11 @@
+# URLs permitidas no código compilado do APK (classes*.dex: Capacitor e AndroidX). O-8/S-B15.
+# Mesmas regras de scripts/urls-permitidas.txt: URL nova = o build falha; atualizar só com o aval do coordenador.
+# Levantadas do APK de teste 0.3.0 (debug) em 26/11/2026. O release (R8) pode ter menos: sumir é só aviso.
+# Nenhuma é chamada: o app não tem a permissão INTERNET (a lista permitida do build.sh trava isso).
+# Namespace do XML do Android (identificador, nunca chamado)
+http://schemas.android.com/apk/res/android
+# Padrões de liberação de navegação do Capacitor/Cordova (curingas de configuração, não endereços)
+http://*/*
+https://*/*
+# Constante de acessibilidade do WebView do AndroidX/Cordova (script do leitor de tela antigo); sem INTERNET, não carrega
+https://ssl.gstatic.com/accessibility/javascript/android/

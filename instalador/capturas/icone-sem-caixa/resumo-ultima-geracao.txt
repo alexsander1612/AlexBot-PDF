@@ -1,0 +1,9 @@
+caixa do desenho na fonte: {"x":83,"y":95,"w":266,"h":269}
+16px: ocupa 87.5% x 100% (recorte simplificado)
+24px: ocupa 83.3% x 91.7% (recorte simplificado)
+32px: ocupa 87.5% x 93.8% (recorte simplificado)
+48px: ocupa 87.5% x 95.8% (recorte simplificado)
+64px: ocupa 93.8% x 93.8%
+128px: ocupa 92.2% x 93.8%
+256px: ocupa 93% x 93.8%
+saida=instalador\assets

@@ -1,0 +1,58 @@
+# Integração contínua (CI) do PDF PC.
+# O que faz: instala as dependências do app (pasta base-android), compila (npm run build) e roda os testes (npm test).
+# Como faz: um job em Ubuntu, sem segredos, sem publicar nada, com permissão só de leitura do código.
+#
+# ESTADO: ATIVO. Roda npm ci, o build e os testes (63 suítes; 4 puladas, ver README). As actions estão fixadas por SHA de commit.
+# 1. Ainda NÃO gera o instalador: isso é o próximo passo para a assinatura gratuita (ver CODE-SIGNING.md).
+# 2. Node 24 (o que o CI usa; o repositório não declara outra versão).
+# 3. Roda a cada push e pull request no branch main.
+# 4. Sem segredos e sem publicar nada: só lê o código e roda testes.
+
+# Nome que aparece na aba Actions do GitHub.
+name: CI
+
+# Quando roda: a cada envio para o branch principal e em cada pull request.
+# pull_request (e não pull_request_target) roda sem acesso a segredos, e por isso é o gatilho seguro para quem vem de fora.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Permissão do token deste workflow: só leitura do código. Não escreve nada no repositório.
+permissions:
+  contents: read
+
+jobs:
+  app:
+    # Ubuntu é o runner padrão gratuito para repositório público. Em repositório privado, a cota depende do plano (não verificado em detalhe).
+    # Escolha de Ubuntu: a busca por Electron, navegador e tela foi feita só em base-android/scripts/run-tests.mjs e não achou nada. Os arquivos de tests/ não foram conferidos (não verificado).
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # Todos os passos rodam dentro da pasta do app.
+        working-directory: base-android
+    steps:
+      # Baixa o código do repositório. Action de terceiro (ou do próprio GitHub): SHA fixado.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Não guarda o token de acesso no disco depois do passo (o workflow não precisa dele).
+          persist-credentials: false
+
+      # Instala a versão do Node.js escolhida, com cache do npm para acelerar.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: base-android/package-lock.json
+
+      # Instala exatamente as versões do package-lock.json.
+      - run: npm ci
+
+      # Compila o app: licenças, cópia dos dados de OCR, tsc e build do Vite.
+      - run: npm run build
+
+      # Roda os testes do app.
+      # Quatro suítes ficam de fora: precisam de arquivos que não estão neste repositório (corpus malicioso e protótipo); rodam na máquina do autor.
+      - run: npm test
+        env:
+          PDFPC_PULAR: cena.test.ts,escaneio.test.ts,thumbs.test.ts,tools.test.ts

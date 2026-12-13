@@ -1,0 +1,42 @@
+@import './tokens.css';
+@import './pc.css';
+
+/* Fontes da interface: arquivos locais em public/fonts, SIL OFL 1.1 (licenças em OFL-*.txt). Nada de CDN.
+   swap = o texto aparece já, com a fonte de reserva, enquanto a fonte carrega.
+   Atkinson Hyperlegible Next (corpo; variável, um arquivo cobre os pesos) e Chakra Petch (títulos font-hud; só 600 e 700). */
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('/fonts/AtkinsonHyperlegibleNext-VF.ttf') format('truetype');
+  font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('/fonts/ChakraPetch-SemiBold.ttf') format('truetype');
+  font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('/fonts/ChakraPetch-Bold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap; }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { font-family: theme('fontFamily.sans'); -webkit-tap-highlight-color: transparent; }
+/* Fundo do app (Fase C): clarão verde-água em cima à esquerda, dourado embaixo à direita e hexágonos a 5%.
+   Uma camada só, fixa (não rola com o conteúdo), atrás de tudo. Quem pinta bg-bg por cima cobre o fundo (é o caso do leitor de PDF, de propósito).
+   O <html> não pode ganhar fundo próprio: é o fundo do body que pinta a tela inteira, e esta camada fica logo acima dele. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--g-fundo-app), url('./hexagonos.svg'); }
+/* Foco: verde-água, 3 px, afastado 3 px (fica sobre o escuro em volta: verde-água nunca encosta em dourado). */
+:focus-visible { outline: 3px solid rgb(var(--c-foco)); outline-offset: 3px; }
+/* Reduzir animações: preferência do sistema OU o interruptor de Ajustes (atributo posto no <html> pela lógica de ajustes).
+   Cobre transições e animações CSS; o que é animado por JavaScript consulta o gancho de movimento. */
+/* No PC (html[data-plataforma="pc"]) a preferência do Windows NÃO para o movimento: decisão do Ale (11/12/2026). */
+@media (prefers-reduced-motion: reduce) { html:not([data-plataforma="pc"]) *, html:not([data-plataforma="pc"]) *::before, html:not([data-plataforma="pc"]) *::after { transition: none !important; animation: none !important; } }
+html[data-reduzir-animacoes="1"] *, html[data-reduzir-animacoes="1"] *::before, html[data-reduzir-animacoes="1"] *::after { transition: none !important; animation: none !important; }
+
+/* Camada de texto do pdf.js (regras mínimas, adaptadas de pdf_viewer.css, Apache-2.0) */
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial;
+  -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; z-index: 2; }
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer span.markedContent { top: 0; height: 0; }
+.textLayer ::selection { background: rgb(var(--c-accent) / 0.30); }
+
+/* Papel do PDF: sempre branco, mesmo com a interface escura (o Modo noturno do leitor inverte só o canvas). */
+/* D96: a folha do PDF é sempre clara, como o documento (o Modo noturno do leitor é a única exceção). */
+.pdf-paper { background: rgb(var(--c-paper)); color-scheme: only light; forced-color-adjust: none; }
+.pdf-paper-muted { color: rgb(var(--c-on-paper-muted)); }

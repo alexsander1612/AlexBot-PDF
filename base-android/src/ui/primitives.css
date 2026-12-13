@@ -1,0 +1,82 @@
+/* ==========================================================================
+   PRIMITIVOS (Prisma, Fase C onda 2): material dos componentes de
+   src/ui/primitives.tsx no visual preto e dourado (fase-c-visual.md 4.2).
+
+   Luz da casa: de CIMA À ESQUERDA. Relevo baixo só no Button, no pino do
+   Switch e na medalha do EmptyState; lista, campo, folha, diálogo e toast
+   ficam planos (seção 5).
+   Só tokens (cor --c-*, sombra --sh-*, degradê --g-*, tempo --t-*, curva
+   --curva-*). Nenhuma cor solta. Só transform e opacity animam; a sombra
+   troca de uma vez (sem transição).
+   Tamanho, espaço e cor de texto ficam nas classes utilitárias do .tsx: aqui
+   só entra o que elas não têm (degradê, filete de luz, curso do aperto,
+   estado desligado), para não disputar com classes passadas por quem usa.
+   ========================================================================== */
+
+/* ---------- BUTTON: relevo baixo (sombra card), afunda 2 px ---------- */
+.pm-botao {
+  --pm-curso: 2px;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--t-aperta) var(--curva);
+}
+.pm-botao:active { transform: translateY(var(--pm-curso)); }
+
+/* primary e pro: face dourada, filete de brasa em cima, base escura embaixo */
+.pm-botao--ouro {
+  background-image: var(--g-face-ouro);
+  box-shadow: inset 0 1px 0 rgb(var(--c-ouro-brasa) / .7), var(--sh-card);
+}
+.pm-botao--ouro:active { box-shadow: inset 0 1px 0 rgb(var(--c-ouro-brasa) / .7); }   /* a face desceu: some a base */
+
+/* secondary: face escura, borda com a linha de luz em cima (borda por dentro: a largura do botão não muda) */
+.pm-botao--face {
+  background-image: var(--g-face);
+  box-shadow: inset 0 1px 0 rgb(var(--c-linha-luz)), inset 0 0 0 1px rgb(var(--c-border));
+}
+.pm-botao--face:active { --pm-curso: 1px; background-image: none; }
+
+/* ghost: só texto; não afunda, acende o fundo */
+.pm-botao--texto { --pm-curso: 0px; }
+.pm-botao--texto:active { background-color: rgb(var(--c-surface-2)); }
+
+/* danger: cor do estado, plano */
+.pm-botao--perigo { --pm-curso: 1px; }
+
+/* desligado (inclui "carregando"): face apagada, sem sombra, sem curso; sai a opacidade */
+.pm-botao:disabled {
+  --pm-curso: 0px; pointer-events: none; box-shadow: none; background-image: none;
+  background-color: rgb(var(--c-surface)); color: rgb(var(--c-text-muted));
+}
+.pm-botao--face:disabled { box-shadow: inset 0 0 0 1px rgb(var(--c-border)); }
+.pm-botao--texto:disabled { background-color: transparent; }
+
+/* ---------- ICONBUTTON: sem relevo; ao toque o ícone vai a ouro-claro ---------- */
+.pm-icone { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pm-icone:active:not(:disabled) { color: rgb(var(--c-ouro-claro)); }
+
+/* ---------- PROBADGE: plaquinha dourada ---------- */
+.pm-selo { background-image: var(--g-face-ouro); }
+
+/* ---------- SWITCH: trilho plano, pino em relevo baixo (o pino anda por transform) ---------- */
+.pm-pino { transition: transform var(--t-rapido) var(--curva); }
+
+/* ---------- TEXTFIELD: campo afundado ---------- */
+.pm-campo { box-shadow: inset 0 2px 4px rgb(var(--c-base-tecla) / .7); }
+
+/* ---------- EMPTYSTATE: medalha grande apagada (a mesma esfera da Medalha, sem o ouro) ---------- */
+.pm-medalha-apagada {
+  background-image: radial-gradient(circle at 32% 26%, rgb(var(--c-linha-luz)), rgb(var(--c-surface-2)) 42%, rgb(var(--c-surface)) 82%, rgb(var(--c-base-tecla)));
+  box-shadow: inset -5px -7px 10px rgb(var(--c-base-tecla) / .55), 3px 6px 12px rgb(var(--c-base-tecla) / .6), 0 0 0 1px rgb(var(--c-linha-luz) / .5);
+}
+
+/* ---------- PROGRESSBAR: trilho afundado; indeterminada anda por transform ---------- */
+.pm-trilho { box-shadow: inset 0 1px 2px rgb(var(--c-base-tecla) / .7); }
+@keyframes indet { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+
+/* ---------- SHEET e DIALOG: material surface-3, planos; a folha sobe 24 px ao abrir ---------- */
+.pm-folha[open] { animation: pm-folha-entra var(--t-base) var(--curva-entra); }
+@keyframes pm-folha-entra { from { transform: translateY(24px); opacity: 0; } }
+/* Reduzir animações: a regra global de src/styles/index.css já zera transition e animation (sistema ou ajuste do app). */
+
+/* ---------- FILEROW: linha plana; a divisória é um filete por dentro (a altura fixa de 80 px da rolagem virtual não muda) ---------- */
+.pm-linha { box-shadow: inset 0 -1px 0 rgb(var(--c-border)); }
