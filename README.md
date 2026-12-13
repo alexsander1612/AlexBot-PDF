@@ -102,6 +102,8 @@ Para apagar os seus dados dentro do programa, use Configurações, seção Armaz
 
 O PDF PC é grátis e de código aberto. Se ele ajudou você, pode apoiar com qualquer valor pelo Pix. Apoiar é opcional e não muda nada no programa.
 
+![QR Code do Pix](apoie/pix-qr.png)
+
 Pix copia e cola: `00020126580014br.gov.bcb.pix013653f2a0e5-6803-483d-93d7-e3dfd9c09b235204000053039865802BR5917Alexsander Macedo6006BRASIL62070503***6304D317`
 
 Chave Pix (aleatória): `53f2a0e5-6803-483d-93d7-e3dfd9c09b23`
