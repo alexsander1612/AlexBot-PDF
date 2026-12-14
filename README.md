@@ -92,7 +92,7 @@ Frase aprovada, do documento de privacidade: **Seus arquivos ficam neste PC. O c
 Pontos que ainda não estão provados ou que dependem de você (texto completo em [documentacao/PRIVACIDADE.md](documentacao/PRIVACIDADE.md)):
 
 1. Se a pasta Documentos (ou outra) estiver sincronizada com o OneDrive, os PDFs dentro dela são enviados pelo OneDrive, não pelo PDF PC.
-2. O corretor ortográfico usa dicionários que acompanham o programa (pasta dicionarios), sem download: nas medições, com esses arquivos não houve tentativa de baixar dicionário. Em inglês está provado; em português ainda não está provado que a correção vem desses arquivos. Detalhes em PRIVACIDADE.md, seção 3, item 3, e licenças em [NOTICE.md](NOTICE.md).
+2. O corretor ortográfico não traz dicionários nesta versão e não baixa nenhum, por isso não sublinha erros de digitação. Os dicionários foram retirados até a licença de cada arquivo ser confirmada. Detalhes em PRIVACIDADE.md, seção 3, item 3, e em [NOTICE.md](NOTICE.md).
 3. Os serviços do navegador embutido e o Relatório de Erros do Windows não foram medidos em horas de uso (PRIVACIDADE.md, seção 3, item 4).
 4. O programa foi testado sem rede em um Windows Sandbox com a rede desativada em 12/12/2026: 25 de 25 verificações de instalação, abertura de PDF e conversões passaram. Esse teste não cobre o corretor ortográfico, a voz do AlexBot nem uso por muito tempo (PRIVACIDADE.md, seção 4).
 
